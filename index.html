@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Monthly Finance — Income &amp; Expenditure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">₹</div>
+        <div>
+          <h1>Monthly Finance</h1>
+          <p>Personal Income &amp; Expenditure Ledger</p>
+        </div>
+      </div>
+
+      <div class="month-controls" aria-label="Select Month">
+        <button type="button" class="icon-btn" id="prevMonthBtn" title="Previous month" aria-label="Previous month">&lsaquo;</button>
+        <input type="month" id="monthPicker" class="month-input" aria-label="Choose month" />
+        <button type="button" class="icon-btn" id="nextMonthBtn" title="Next month" aria-label="Next month">&rsaquo;</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="thisMonthBtn">This Month</button>
+      </div>
+
+      <div class="toolbar-actions">
+        <select id="currencySelect" class="select-compact" aria-label="Currency">
+          <option value="INR">₹ INR</option>
+          <option value="USD">$ USD</option>
+          <option value="EUR">€ EUR</option>
+        </select>
+        <button type="button" class="btn btn-ghost btn-sm" id="budgetBtn">Set Budget</button>
+        <button type="button" class="btn btn-primary btn-sm" id="exportCsvBtn">Export CSV</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+    <!-- Monthly Summary KPIs -->
+    <section class="kpi-grid" aria-label="Monthly Summary">
+      <article class="kpi-card">
+        <div class="kpi-head">
+          <span>Total Income</span>
+          <span class="pill pill-income" id="incomeCountPill">0 entries</span>
+        </div>
+        <div class="kpi-value text-income" id="kpiIncome">₹0</div>
+        <div class="kpi-sub" id="kpiIncomeSub">No income logged this month</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-head">
+          <span>Total Expenditure</span>
+          <span class="pill pill-expense" id="expenseCountPill">0 entries</span>
+        </div>
+        <div class="kpi-value text-expense" id="kpiExpense">₹0</div>
+        <div class="budget-track" aria-hidden="true">
+          <div class="budget-fill" id="budgetBar"></div>
+        </div>
+        <div class="kpi-sub" id="kpiBudgetSub">0% of monthly budget used</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-head">
+          <span>Net Savings</span>
+          <span class="pill pill-neutral" id="savingsRatePill">0% saved</span>
+        </div>
+        <div class="kpi-value" id="kpiBalance">₹0</div>
+        <div class="kpi-sub" id="kpiBalanceSub">Income minus expenditure</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-head">
+          <span>Top Spend Category</span>
+          <span class="pill pill-neutral" id="topCategoryPct">0%</span>
+        </div>
+        <div class="kpi-value kpi-value-sm" id="kpiTopCategory">—</div>
+        <div class="kpi-sub" id="kpiTopCategorySub">Add expenses to view breakdown</div>
+      </article>
+    </section>
+
+    <!-- Main Dashboard Grid -->
+    <div class="dashboard-grid">
+      <!-- Left Column: Entry Form + Expense Breakdown -->
+      <div class="stack">
+        <section class="card" aria-labelledby="formHeading">
+          <div class="card-header">
+            <h2 id="formHeading">Add Entry</h2>
+            <button type="button" class="link-btn hidden" id="cancelEditBtn">Cancel Edit</button>
+          </div>
+
+          <form id="txForm" novalidate>
+            <div class="type-toggle" role="radiogroup" aria-label="Transaction Type">
+              <button type="button" class="type-btn active expense" data-type="expense">Expense</button>
+              <button type="button" class="type-btn income" data-type="income">Income</button>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="txAmount">Amount *</label>
+                <input type="number" id="txAmount" step="0.01" min="0.01" placeholder="0.00" required />
+              </div>
+              <div class="field">
+                <label for="txDate">Date *</label>
+                <input type="date" id="txDate" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="txTitle">Description *</label>
+              <input type="text" id="txTitle" placeholder="e.g., Monthly Salary, Groceries, Rent" required />
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="txCategory">Category</label>
+                <select id="txCategory"></select>
+              </div>
+              <div class="field">
+                <label for="txNotes">Note (Optional)</label>
+                <input type="text" id="txNotes" placeholder="Payment mode or tag" />
+              </div>
+            </div>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="txRecurring" />
+              <span>Recurring monthly item (rent, salary, bills)</span>
+            </label>
+
+            <button type="submit" class="btn btn-primary btn-full" id="saveTxBtn">Add Expense</button>
+            <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+          </form>
+        </section>
+
+        <section class="card" aria-labelledby="breakdownHeading">
+          <div class="card-header">
+            <h2 id="breakdownHeading">Expense Breakdown</h2>
+            <span class="muted-label" id="breakdownTotalLabel">₹0 total</span>
+          </div>
+          <div class="breakdown-wrap">
+            <div class="donut-box" id="donutChart"></div>
+            <div class="category-bars" id="categoryBars"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: 6-Month Trend + Ledger -->
+      <div class="stack">
+        <section class="card" aria-labelledby="trendHeading">
+          <div class="card-header">
+            <div>
+              <h2 id="trendHeading">6-Month Income vs Expenditure</h2>
+              <p class="card-sub">Cashflow overview ending in the selected month</p>
+            </div>
+            <div class="legend">
+              <span><i class="dot dot-income"></i>Income</span>
+              <span><i class="dot dot-expense"></i>Expense</span>
+            </div>
+          </div>
+          <div class="trend-chart" id="trendChart"></div>
+        </section>
+
+        <section class="card" aria-labelledby="ledgerHeading">
+          <div class="card-header ledger-header">
+            <div>
+              <h2 id="ledgerHeading">Monthly Ledger</h2>
+              <p class="card-sub" id="ledgerSubtitle">Showing all entries</p>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="copyRecurringBtn" title="Copy recurring entries from previous month">
+              Copy Prev Recurring
+            </button>
+          </div>
+
+          <div class="ledger-filters">
+            <div class="filter-pills" id="typeFilterPills">
+              <button type="button" class="filter-pill active" data-filter="all">All</button>
+              <button type="button" class="filter-pill" data-filter="income">Income</button>
+              <button type="button" class="filter-pill" data-filter="expense">Expenses</button>
+            </div>
+            <div class="ledger-search-group">
+              <select id="categoryFilterSelect" class="select-compact" aria-label="Filter by category">
+                <option value="all">All Categories</option>
+              </select>
+              <input type="search" id="searchInput" class="search-input" placeholder="Search entries..." aria-label="Search transactions" />
+            </div>
+          </div>
+
+          <div class="ledger-list" id="ledgerList"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Monthly Budget Modal -->
+  <div class="modal-backdrop" id="budgetModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="budgetModalTitle">
+    <div class="modal-card">
+      <div class="card-header">
+        <h2 id="budgetModalTitle">Set Monthly Expense Budget</h2>
+        <button type="button" class="icon-btn" id="closeBudgetModal" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="budgetForm">
+        <div class="field">
+          <label for="budgetAmountInput">Monthly Budget Target</label>
+          <input type="number" id="budgetAmountInput" min="0" step="100" required />
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
+          <button type="button" class="btn btn-ghost" id="cancelBudgetBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Budget</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
