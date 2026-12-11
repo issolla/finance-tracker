@@ -1002,12 +1002,12 @@ button, input, select {
         <button type="button" class="icon-btn" id="closeBudgetModal" aria-label="Close modal">&times;</button>
       </div>
       <form id="budgetForm">
-        <div class="field"><label for="planIncome">Expected monthly support from sons</label><input type="number" id="planIncome" min="0" step="100" required /></div>
+        <div class="field"><label for="planIncome">Expected monthly support from sons</label><input type="number" id="planIncome" min="0" step="any" required /></div>
         <div class="form-row-2">
-          <div class="field"><label for="planInvMin">Invest at least (%)</label><input type="number" id="planInvMin" min="0" max="100" required /></div>
-          <div class="field"><label for="planInvMax">Aim for up to (%)</label><input type="number" id="planInvMax" min="0" max="100" required /></div>
+          <div class="field"><label for="planInvMin">Invest at least (%)</label><input type="number" id="planInvMin" min="0" max="100" step="any" required /></div>
+          <div class="field"><label for="planInvMax">Aim for up to (%)</label><input type="number" id="planInvMax" min="0" max="100" step="any" required /></div>
         </div>
-        <div class="field"><label for="planMisc">Miscellaneous reserve per month</label><input type="number" id="planMisc" min="0" step="100" required /></div>
+        <div class="field"><label for="planMisc">Miscellaneous reserve per month</label><input type="number" id="planMisc" min="0" step="any" required /></div>
         <div class="field"><label for="planStart">Plan starts</label><input type="month" id="planStart" required /></div>
         <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
           <button type="button" class="btn btn-ghost" id="cancelBudgetBtn">Cancel</button>
@@ -1023,7 +1023,7 @@ button, input, select {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const CATS = {
   expense: ['Housing', 'Food', 'Transport', 'Bills', 'Health', 'Shopping', 'Entertainment', 'Miscellaneous'],
-  income: ['Support from sons', 'Pension', 'Interest', 'Other'],
+  income: ['Support from sons', 'Salary', 'Pension', 'Interest', 'Other'],
   invest: ['Mutual Fund / SIP', 'Stocks', 'FD / RD', 'Gold', 'PPF / NPS', 'Other']
 };
 const COL = ['#0f766e', '#e11d48', '#d97706', '#6366f1', '#0ea5e9', '#c026d3', '#65a30d', '#64748b'];
@@ -1071,7 +1071,7 @@ function render() {
   document.documentElement.dataset.theme = S.dark ? 'dark' : 'light';
   $('#themeBtn').textContent = S.dark ? 'Light' : 'Dark';
   $('.brand-icon').textContent = SYM[S.cur];
-  $('#monthPicker').value = T.ym; $('#monthPicker').min = S.plan.start; $('#prevMonthBtn').disabled = T.ym <= S.plan.start; $('#currencySelect').value = S.cur;
+  $('#monthPicker').value = T.ym; $('#currencySelect').value = S.cur;
 
   const tx = inM(T.ym), prev = inM(shift(T.ym, -1));
   const inc = tx.filter(t => t.type === 'income'), exp = tx.filter(t => t.type === 'expense');
@@ -1188,7 +1188,7 @@ $('#categoryFilterSelect').onchange = e => { T.cat = e.target.value; render(); }
 $('#sortSelect').onchange = e => { T.sort = e.target.value; render(); };
 $('#searchInput').oninput = e => { T.q = e.target.value.trim().toLowerCase(); render(); };
 
-const goMonth = ym => { T.ym = ym < S.plan.start ? S.plan.start : ym; if (!T.edit) $('#txDate').value = defaultDate(); render(); };
+const goMonth = ym => { T.ym = ym; if (!T.edit) $('#txDate').value = defaultDate(); render(); };
 $('#monthPicker').onchange = e => e.target.value && goMonth(e.target.value);
 $('#prevMonthBtn').onclick = () => goMonth(shift(T.ym, -1));
 $('#nextMonthBtn').onclick = () => goMonth(shift(T.ym, 1));
@@ -1213,9 +1213,10 @@ bm.onclick = e => { if (e.target === bm) closeB(); };
 $('#budgetForm').onsubmit = e => {
   e.preventDefault();
   const n = id => Math.max(0, +$(id).value || 0), a = n('#planInvMin'), b = n('#planInvMax');
+  const st = $('#planStart').value;
+  if (!/^\d{4}-\d{2}$/.test(st) || +st.slice(0, 4) < 2000) { toast('Choose a valid start month with a 4-digit year, e.g. December 2026'); return; }
   if (a > b || b > 100) { toast('Minimum investment % must not exceed the maximum, and 100 is the limit'); return; }
   S.plan = { start: $('#planStart').value || S.plan.start, income: n('#planIncome'), invMin: a, invMax: b, misc: n('#planMisc') };
-  if (T.ym < S.plan.start) T.ym = S.plan.start;
   save(); closeB(); render();
 };
 
@@ -1255,6 +1256,7 @@ function planFor(ym) {
 const meter = (pct, scale, col, band) => `<div class="meter"><i style="width:${Math.min(100, pct / scale * 100)}%;background:${col}"></i>${band ? `<b class="band" style="left:${band[0] / scale * 100}%;width:${(band[1] - band[0]) / scale * 100}%"></b>` : ''}</div>`;
 function renderPlan(P) {
   const pc = S.plan, el = $('#planCard');
+  if (T.ym < pc.start) { el.innerHTML = `<div class="plan-empty"><div><h2>History view</h2><p class="card-sub">Your plan starts in ${mLabel(pc.start)}. Earlier months show your entries only, with no investing or spending targets.</p></div></div>`; return; }
   if (!P.base) {
     el.innerHTML = `<div class="plan-empty"><div><h2>Plan your month from ${mLabel(pc.start)}</h2><p class="card-sub">Enter the monthly amount your sons send. The app then works out what you can invest, keep for miscellaneous costs and safely spend each day.</p></div><button type="button" class="btn btn-primary" data-plan>Set up plan</button></div>`;
     return;
@@ -1297,8 +1299,8 @@ $('#goalList').onclick = e => {
 // ---------- Voice entry ----------
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 const MAP = {
-  expense: [['Food', /grocer|food|vegetable|milk|fruit|lunch|dinner|breakfast|restaurant|swiggy|zomato|tea|coffee/], ['Housing', /rent|maintenance|repair/], ['Transport', /auto|uber|ola|bus|metro|petrol|diesel|fuel|cab|train/], ['Bills', /electric|water|gas|internet|wifi|recharge|phone|mobile|bill|dth/], ['Health', /medic|doctor|hospital|pharmacy|tablet|clinic/], ['Shopping', /cloth|shop|amazon|flipkart|shoes/], ['Entertainment', /movie|netflix|outing|hotstar|game/]],
-  income: [['Support from sons', /\bson|support|allowance/], ['Pension', /pension/], ['Interest', /interest|dividend/]],
+  expense: [['Food', /grocer|food|vegetable|milk|fruit|lunch|dinner|breakfast|restaurant|swiggy|zomato|tea|coffee/], ['Housing', /rent|maintenance|repair/], ['Transport', /auto|uber|ola|bus|metro|petrol|diesel|fuel|cab|train/], ['Bills', /electric|water|gas|internet|wifi|recharge|phone|mobile|bill|dth/], ['Health', /health|medic|doctor|hospital|pharmacy|tablet|clinic|test\b/], ['Shopping', /cloth|shop|amazon|flipkart|shoes/], ['Entertainment', /movie|netflix|outing|hotstar|game/]],
+  income: [['Support from sons', /\bson|support|allowance/], ['Salary', /salary/], ['Pension', /pension/], ['Interest', /interest|dividend/]],
   invest: [['Mutual Fund / SIP', /sip|mutual/], ['Stocks', /stock|share/], ['FD / RD', /\bfd\b|\brd\b|deposit/], ['Gold', /gold/], ['PPF / NPS', /ppf|nps/]]
 };
 function parseSpeech(txt) {
@@ -1412,7 +1414,8 @@ function importCSV(text) {
     if (/^(income|credit|cr|deposit)/.test(tv)) type = 'income'; else if (/^invest/.test(tv)) type = 'invest'; else if (/^(expense|debit|dr|withdraw)/.test(tv)) type = 'expense';
     if (!date || !(amt > 0) || !type) { bad++; return; }
     const title = g(ci.title).replace(/^'(?=[=+\-@])/, '') || 'Imported entry', s = (title + ' ' + g(ci.cat)).toLowerCase();
-    const given = CATS[type].find(c => c.toLowerCase() === g(ci.cat).toLowerCase());
+    const ALIAS = { groceries: 'Food', healthcare: 'Health', 'housing & rent': 'Housing', rent: 'Housing', utilities: 'Bills' }, cl = g(ci.cat).toLowerCase();
+    const given = CATS[type].find(c => c.toLowerCase() === (ALIAS[cl] || cl).toLowerCase());
     const category = given || (MAP[type].find(([, re]) => re.test(s)) || [type === 'expense' ? 'Miscellaneous' : 'Other'])[0];
     const key = [date, type, amt, title.toLowerCase()].join('|');
     if (seen.has(key)) { dup++; return; } seen.add(key);
@@ -1420,10 +1423,10 @@ function importCSV(text) {
   });
   if (!add.length) { toast(`Nothing imported${dup ? ': all ' + dup + ' rows already exist' : ''}${bad ? ', ' + bad + ' rows could not be read' : ''}`); return; }
   S.tx.push(...add); save();
-  const latest = add.map(t => t.date.slice(0, 7)).sort().pop(), early = add.filter(t => t.date.slice(0, 7) < S.plan.start).length;
-  T.ym = latest < S.plan.start ? S.plan.start : latest; render();
+  const latest = add.map(t => t.date.slice(0, 7)).sort().pop();
+  T.ym = latest; render();
   const ids = new Set(add.map(t => t.id));
-  toast(`Imported ${add.length} entries` + (dup ? `, skipped ${dup} duplicates` : '') + (bad ? `, ${bad} unreadable rows` : '') + (early ? `, ${early} dated before ${mLabel(S.plan.start)}` : ''), 'Undo', () => { S.tx = S.tx.filter(t => !ids.has(t.id)); save(); render(); });
+  toast(`Imported ${add.length} entries` + (dup ? `, skipped ${dup} duplicates` : '') + (bad ? `, ${bad} unreadable rows` : ''), 'Undo', () => { S.tx = S.tx.filter(t => !ids.has(t.id)); save(); render(); });
 }
 $('#importCsvBtn').onclick = () => $('#importFile').click();
 $('#importFile').onchange = async e => {
