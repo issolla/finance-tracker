@@ -903,8 +903,14 @@ button, input, select {
                 <select id="txCategory"></select>
               </div>
               <div class="field">
-                <label for="txNotes">Note (Optional)</label>
-                <input type="text" id="txNotes" placeholder="Payment mode or tag" />
+                <label for="txMode">Payment Mode</label>
+                <select id="txMode">
+                  <option value="">Select payment mode</option>
+                  <option>Gpay SBI KM</option>
+                  <option>Phonepe SBI SL</option>
+                  <option>ICICI Bank</option>
+                  <option>Credit Card</option>
+                </select>
               </div>
             </div>
 
@@ -1035,6 +1041,8 @@ try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (
 const nowYM = () => new Date().toISOString().slice(0, 7);
 function normalize() { S.plan = Object.assign({ start: '2027-01', income: 0, invMin: 20, invMax: 30, misc: 2000 }, S.plan); S.goals = S.goals || []; }
 normalize();
+const MODES = ['Gpay SBI KM', 'Phonepe SBI SL', 'ICICI Bank', 'Credit Card'];
+const guessMode = s => /credit card/.test(s) ? 'Credit Card' : /icici/.test(s) ? 'ICICI Bank' : /phonepe|phone pe/.test(s) ? 'Phonepe SBI SL' : /gpay|google pay/.test(s) ? 'Gpay SBI KM' : '';
 const CLS = { income: 'text-income', expense: 'text-expense', invest: 'text-invest' }, SGN = { income: '+', expense: '−', invest: '→ ' };
 const T = { ym: nowYM() < S.plan.start ? S.plan.start : nowYM(), type: 'expense', filter: 'all', cat: 'all', q: '', sort: 'dateDesc', edit: null };
 
@@ -1135,11 +1143,11 @@ function render() {
   $('#categoryFilterSelect').innerHTML = '<option value="all">All Categories</option>' + all.map(c => `<option ${c === T.cat ? 'selected' : ''}>${c}</option>`).join('');
   $('#titleHints').innerHTML = [...new Set(S.tx.map(t => t.title))].slice(-40).map(t => `<option value="${esc(t)}">`).join('');
   const list = tx.filter(t => (T.filter === 'all' || t.type === T.filter) && (T.cat === 'all' || t.category === T.cat) &&
-    (!T.q || (t.title + ' ' + (t.notes || '') + ' ' + t.category).toLowerCase().includes(T.q)));
+    (!T.q || (t.title + ' ' + (t.mode || '') + ' ' + (t.notes || '') + ' ' + t.category).toLowerCase().includes(T.q)));
   const sorters = { dateDesc: (a, b) => b.date.localeCompare(a.date), dateAsc: (a, b) => a.date.localeCompare(b.date), amtDesc: (a, b) => b.amount - a.amount };
   list.sort(sorters[T.sort]);
   $('#ledgerSubtitle').textContent = `${list.length} of ${tx.length} entries · ${mLabel(T.ym)}`;
-  $('#ledgerList').innerHTML = list.length ? list.map(t => `<div class="tx-item"><div class="tx-main"><div class="tx-title">${esc(t.title)}${t.recurring ? ' <span class="tx-badge">Recurring</span>' : ''}</div><div class="tx-meta">${t.date.slice(8)} ${mLabel(T.ym).split(' ')[0]} · ${esc(t.category)}${t.notes ? ' · ' + esc(t.notes) : ''}</div></div><div class="tx-amount ${CLS[t.type]}">${SGN[t.type]}${fmt(t.amount)}</div><div class="tx-actions"><button class="tx-action-btn" data-edit="${t.id}" aria-label="Edit ${esc(t.title)}">✎</button><button class="tx-action-btn del" data-del="${t.id}" aria-label="Delete ${esc(t.title)}">✕</button></div></div>`).join('')
+  $('#ledgerList').innerHTML = list.length ? list.map(t => `<div class="tx-item"><div class="tx-main"><div class="tx-title">${esc(t.title)}${t.recurring ? ' <span class="tx-badge">Recurring</span>' : ''}</div><div class="tx-meta">${t.date.slice(8)} ${mLabel(T.ym).split(' ')[0]} · ${esc(t.category)}${t.mode ? ' · ' + esc(t.mode) : ''}${t.notes ? ' · ' + esc(t.notes) : ''}</div></div><div class="tx-amount ${CLS[t.type]}">${SGN[t.type]}${fmt(t.amount)}</div><div class="tx-actions"><button class="tx-action-btn" data-edit="${t.id}" aria-label="Edit ${esc(t.title)}">✎</button><button class="tx-action-btn del" data-del="${t.id}" aria-label="Delete ${esc(t.title)}">✕</button></div></div>`).join('')
     : `<div class="empty-state">${tx.length ? 'No entries match these filters.' : 'Nothing logged for ' + mLabel(T.ym) + '. Add your first entry on the left.'}</div>`;
 }
 
@@ -1162,7 +1170,7 @@ $('#txForm').addEventListener('submit', e => {
   $$('.field').forEach(f => f.classList.remove('bad'));
   const bad = [!(amount > 0) && '#txAmount', !date && '#txDate', !title && '#txTitle'].filter(Boolean);
   if (bad.length) { bad.forEach(s => $(s).closest('.field').classList.add('bad')); feedback('Enter an amount above 0, a date and a description.'); return; }
-  const rec = { id: T.edit || uid(), type: T.type, amount, date, title, category: $('#txCategory').value, notes: $('#txNotes').value.trim(), recurring: $('#txRecurring').checked };
+  const rec = { id: T.edit || uid(), type: T.type, amount, date, title, category: $('#txCategory').value, mode: $('#txMode').value, notes: (S.tx.find(t => t.id === T.edit) || {}).notes || '', recurring: $('#txRecurring').checked };
   const i = S.tx.findIndex(t => t.id === T.edit);
   i >= 0 ? S.tx[i] = rec : S.tx.push(rec);
   save(); const was = T.edit; T.ym = date.slice(0, 7); resetForm(); render();
@@ -1175,7 +1183,7 @@ $('#ledgerList').onclick = e => {
   const btn = e.target.closest('button'); if (!btn) return;
   if (btn.dataset.edit) {
     const t = S.tx.find(x => x.id === btn.dataset.edit); T.edit = t.id; T.type = t.type; setType(t.type); fillCats(t.category);
-    $('#txAmount').value = t.amount; $('#txDate').value = t.date; $('#txTitle').value = t.title; $('#txNotes').value = t.notes || ''; $('#txRecurring').checked = !!t.recurring;
+    $('#txAmount').value = t.amount; $('#txDate').value = t.date; $('#txTitle').value = t.title; $('#txMode').value = t.mode || ''; $('#txRecurring').checked = !!t.recurring;
     $('#formHeading').textContent = 'Edit Entry'; $('#cancelEditBtn').classList.remove('hidden'); $('#saveTxBtn').textContent = 'Save Changes';
     $('#txAmount').focus(); scrollTo({ top: 0, behavior: 'smooth' });
   } else if (btn.dataset.del) {
@@ -1223,8 +1231,8 @@ $('#budgetForm').onsubmit = e => {
 const download = (name, text, type) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); URL.revokeObjectURL(a.href); };
 $('#exportCsvBtn').onclick = () => {
   const q = v => '"' + String(v ?? '').replace(/"/g, '""').replace(/^([=+\-@])/, "'$1") + '"';
-  const rows = inM(T.ym).sort((a, b) => a.date.localeCompare(b.date)).map(t => [t.date, t.type, t.title, t.category, t.amount, t.notes, t.recurring ? 'yes' : 'no'].map(q).join(','));
-  download(`finance-${T.ym}.csv`, ['Date,Type,Description,Category,Amount,Note,Recurring', ...rows].join('\n'), 'text/csv');
+  const rows = inM(T.ym).sort((a, b) => a.date.localeCompare(b.date)).map(t => [t.date, t.type, t.title, t.category, t.amount, t.mode, t.notes, t.recurring ? 'yes' : 'no'].map(q).join(','));
+  download(`finance-${T.ym}.csv`, ['Date,Type,Description,Category,Amount,Payment Mode,Note,Recurring', ...rows].join('\n'), 'text/csv');
 };
 $('#backupBtn').onclick = () => download(`finance-backup-${today()}.json`, JSON.stringify(S, null, 2), 'application/json');
 $('#restoreBtn').onclick = () => $('#restoreFile').click();
@@ -1310,7 +1318,7 @@ function parseSpeech(txt) {
   const category = (MAP[type].find(([, r]) => r.test(s)) || [type === 'expense' ? 'Miscellaneous' : 'Other'])[0];
   const d = new Date(); if (/yesterday/.test(s)) d.setDate(d.getDate() - 1);
   const date = /yesterday/.test(s) ? d.toISOString().slice(0, 10) : defaultDate();
-  return { id: uid(), type, amount, date, title: txt.trim().replace(/^./, c => c.toUpperCase()), category, notes: 'Voice', recurring: false };
+  return { id: uid(), type, amount, date, title: txt.trim().replace(/^./, c => c.toUpperCase()), category, mode: guessMode(s), notes: 'Voice', recurring: false };
 }
 $('#micBtn').onclick = () => {
   if (!SR) { toast('Voice entry needs Chrome, Edge or Safari'); return; }
@@ -1401,7 +1409,7 @@ function importCSV(text) {
   const rows = parseCSV(text); if (rows.length < 2) throw new Error('The file has no data rows');
   const hd = rows[0].map(h => h.trim().toLowerCase()), find = (...n) => hd.findIndex(h => n.some(x => h.includes(x)));
   const ci = { date: find('date'), type: find('type'), title: find('description', 'narration', 'particulars', 'details', 'title'), cat: find('category'),
-    amt: hd.findIndex(h => h === 'amount' || h === 'transaction amount'), dr: find('debit', 'withdrawal'), cr: find('credit', 'deposit'), note: find('note', 'remark'), rec: find('recurring') };
+    amt: hd.findIndex(h => h === 'amount' || h === 'transaction amount'), dr: find('debit', 'withdrawal'), cr: find('credit', 'deposit'), note: find('note', 'remark'), rec: find('recurring'), mode: find('payment mode', 'mode') };
   if (ci.date < 0 || (ci.amt < 0 && ci.dr < 0 && ci.cr < 0)) throw new Error('The file needs a Date column and an Amount (or Debit/Credit) column');
   const seen = new Set(S.tx.map(t => [t.date, t.type, t.amount, t.title.toLowerCase()].join('|'))), add = [];
   let dup = 0, bad = 0;
@@ -1419,7 +1427,7 @@ function importCSV(text) {
     const category = given || (MAP[type].find(([, re]) => re.test(s)) || [type === 'expense' ? 'Miscellaneous' : 'Other'])[0];
     const key = [date, type, amt, title.toLowerCase()].join('|');
     if (seen.has(key)) { dup++; return; } seen.add(key);
-    add.push({ id: uid(), type, amount: amt, date, title, category, notes: g(ci.note).replace(/^'(?=[=+\-@])/, ''), recurring: /^(yes|true|1)/i.test(g(ci.rec)) });
+    add.push({ id: uid(), type, amount: amt, date, title, category, mode: MODES.find(m => m.toLowerCase() === g(ci.mode).toLowerCase()) || guessMode((g(ci.mode) + ' ' + g(ci.note)).toLowerCase()), notes: g(ci.note).replace(/^'(?=[=+\-@])/, ''), recurring: /^(yes|true|1)/i.test(g(ci.rec)) });
   });
   if (!add.length) { toast(`Nothing imported${dup ? ': all ' + dup + ' rows already exist' : ''}${bad ? ', ' + bad + ' rows could not be read' : ''}`); return; }
   S.tx.push(...add); save();
