@@ -811,6 +811,8 @@ button, input, select {
         <button type="button" class="btn btn-ghost btn-sm" id="driveLoadBtn">Load from Drive</button>
         <span class="muted-label" id="driveStatus" role="status" aria-live="polite"></span>
         <button type="button" class="btn btn-primary btn-sm" id="exportCsvBtn">Export CSV</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="importCsvBtn" title="Import entries from a CSV file">Import CSV</button>
+        <input type="file" id="importFile" accept=".csv,text/csv" class="visually-hidden-input" />
       </div>
     </div>
   </header>
@@ -1372,6 +1374,63 @@ async function driveLoad() {
   } catch (e) { dstat(''); toast(e.message); }
 }
 $('#driveSaveBtn').onclick = driveSave; $('#driveLoadBtn').onclick = driveLoad;
+
+// ---------- CSV import ----------
+function parseCSV(text) {
+  const rows = []; let row = [], f = '', q = false; text = text.replace(/^\uFEFF/, '');
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(f); f = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+    else f += c;
+  }
+  if (f || row.length) { row.push(f); rows.push(row); }
+  return rows.filter(r => r.some(x => x.trim()));
+}
+function toISO(s) {
+  s = s.trim(); let m = s.match(/^(\d{4})-(\d{2})-(\d{2})/), iso = null;
+  if (m) iso = m[0];
+  else if ((m = s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})$/))) iso = `${m[3].length === 2 ? '20' + m[3] : m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+  return iso && !isNaN(Date.parse(iso)) ? iso : null;
+}
+function importCSV(text) {
+  const rows = parseCSV(text); if (rows.length < 2) throw new Error('The file has no data rows');
+  const hd = rows[0].map(h => h.trim().toLowerCase()), find = (...n) => hd.findIndex(h => n.some(x => h.includes(x)));
+  const ci = { date: find('date'), type: find('type'), title: find('description', 'narration', 'particulars', 'details', 'title'), cat: find('category'),
+    amt: hd.findIndex(h => h === 'amount' || h === 'transaction amount'), dr: find('debit', 'withdrawal'), cr: find('credit', 'deposit'), note: find('note', 'remark'), rec: find('recurring') };
+  if (ci.date < 0 || (ci.amt < 0 && ci.dr < 0 && ci.cr < 0)) throw new Error('The file needs a Date column and an Amount (or Debit/Credit) column');
+  const seen = new Set(S.tx.map(t => [t.date, t.type, t.amount, t.title.toLowerCase()].join('|'))), add = [];
+  let dup = 0, bad = 0;
+  rows.slice(1).forEach(r => {
+    const g = i => i >= 0 ? (r[i] || '').trim() : '', num = s => parseFloat(s.replace(/[^\d.\-]/g, ''));
+    const date = toISO(g(ci.date)); let amt = 0, type = null;
+    if (ci.dr >= 0 || ci.cr >= 0) { const d = num(g(ci.dr)), c = num(g(ci.cr)); if (d > 0) { amt = d; type = 'expense'; } else if (c > 0) { amt = c; type = 'income'; } }
+    else { const a = num(g(ci.amt)); amt = Math.abs(a); type = a < 0 ? 'expense' : 'income'; }
+    const tv = g(ci.type).toLowerCase();
+    if (/^(income|credit|cr|deposit)/.test(tv)) type = 'income'; else if (/^invest/.test(tv)) type = 'invest'; else if (/^(expense|debit|dr|withdraw)/.test(tv)) type = 'expense';
+    if (!date || !(amt > 0) || !type) { bad++; return; }
+    const title = g(ci.title).replace(/^'(?=[=+\-@])/, '') || 'Imported entry', s = (title + ' ' + g(ci.cat)).toLowerCase();
+    const given = CATS[type].find(c => c.toLowerCase() === g(ci.cat).toLowerCase());
+    const category = given || (MAP[type].find(([, re]) => re.test(s)) || [type === 'expense' ? 'Miscellaneous' : 'Other'])[0];
+    const key = [date, type, amt, title.toLowerCase()].join('|');
+    if (seen.has(key)) { dup++; return; } seen.add(key);
+    add.push({ id: uid(), type, amount: amt, date, title, category, notes: g(ci.note).replace(/^'(?=[=+\-@])/, ''), recurring: /^(yes|true|1)/i.test(g(ci.rec)) });
+  });
+  if (!add.length) { toast(`Nothing imported${dup ? ': all ' + dup + ' rows already exist' : ''}${bad ? ', ' + bad + ' rows could not be read' : ''}`); return; }
+  S.tx.push(...add); save();
+  const latest = add.map(t => t.date.slice(0, 7)).sort().pop(), early = add.filter(t => t.date.slice(0, 7) < S.plan.start).length;
+  T.ym = latest < S.plan.start ? S.plan.start : latest; render();
+  const ids = new Set(add.map(t => t.id));
+  toast(`Imported ${add.length} entries` + (dup ? `, skipped ${dup} duplicates` : '') + (bad ? `, ${bad} unreadable rows` : '') + (early ? `, ${early} dated before ${mLabel(S.plan.start)}` : ''), 'Undo', () => { S.tx = S.tx.filter(t => !ids.has(t.id)); save(); render(); });
+}
+$('#importCsvBtn').onclick = () => $('#importFile').click();
+$('#importFile').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { importCSV(await f.text()); } catch (err) { toast(err.message); }
+  e.target.value = '';
+};
 
 resetForm(); render();
 
