@@ -776,6 +776,82 @@ button, input, select {
 .topbar .muted-label { max-width: 160px; }
 @media (max-width: 760px) { .plan-grid { grid-template-columns: 1fr; gap: 16px; } .goal-form { grid-template-columns: 1fr 1fr; } .goal-form input:first-child { grid-column: 1 / -1; } }
 
+/* ==========================================================================
+   PALETTE: neutral base (80%), slate-blue brand (15%), amber accent (5%)
+   ========================================================================== */
+:root {
+  --bg-page: #f4f5f7; --bg-card: #fefefe; --bg-soft: #f6f7f9;
+  --ink-900: #242424; --ink-700: #4a4a4c; --ink-500: #706f70;
+  --ink-300: #cfd3d9; --ink-200: #eaecef; --ink-100: #f1f2f4;
+  --brand: #2b4c7e; --brand-dark: #1d3557; --brand-soft: #e9eff8; --pill-on: #2b4c7e;
+  --cta: #fc9a32; --cta-dark: #e8871f;
+  --income: #3d8b3d; --income-soft: #eaf5e8;
+  --expense: #d6455d; --expense-soft: #fdeef0;
+  --amber: #fc9a32; --invest: #6d4fc2;
+}
+:root[data-theme="dark"] {
+  --bg-page: #12161c; --bg-card: #1b2129; --bg-soft: #202730;
+  --ink-900: #eef0f3; --ink-700: #c9ced6; --ink-500: #9aa0a8;
+  --ink-300: #3b434e; --ink-200: #2a313a; --ink-100: #242b34;
+  --brand: #7aa2e0; --brand-dark: #0f1b2e; --brand-soft: rgba(122, 162, 224, 0.15); --pill-on: #3a5f99;
+  --income: #7fcf72; --income-soft: rgba(127, 207, 114, 0.14);
+  --expense: #ff7b8f; --invest: #b7a5ff;
+}
+.topbar { background: var(--brand-dark); border-bottom: 0; }
+.brand h1 { color: #ffffff; }
+.brand p, .topbar .muted-label { color: #c9d6ea; }
+.brand-icon { background: rgba(255, 255, 255, 0.14); color: #ffffff; }
+.topbar .month-controls { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.22); }
+.topbar .month-input { color: #ffffff; color-scheme: dark; }
+.topbar .btn-ghost { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.25); color: #ffffff; }
+.topbar .btn-ghost:hover { background: rgba(255, 255, 255, 0.2); }
+.btn-primary { background: var(--cta); border-color: var(--cta); color: #242424; }
+.btn-primary:hover { background: var(--cta-dark); }
+.filter-pill.active { background: var(--pill-on); border-color: var(--pill-on); color: #ffffff; }
+:root[data-theme="dark"] .filter-pill.active { color: #ffffff; }
+.form-row-2 > .field { min-width: 0; }
+.field input, .field select { width: 100%; min-width: 0; }
+
+/* Status chips (traffic-light cues with icon + label) */
+.dot-invest { background: var(--invest); }
+.chip { display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+.chip-ok { background: var(--income-soft); color: var(--income); }
+.chip-warn { background: #fff3e0; color: #8a5300; }
+.chip-bad { background: var(--expense-soft); color: var(--expense); }
+:root[data-theme="dark"] .chip-warn { background: rgba(252, 154, 50, 0.16); color: #fdbb6b; }
+.chip-row { margin: 2px 0 6px; }
+
+/* Reports */
+#reportsCard { margin-bottom: 20px; }
+.report-tabs { flex-wrap: wrap; }
+.rep-verdict { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; font-size: 0.9rem; }
+.rep-days { margin-left: auto; display: flex; gap: 6px; }
+.rep-bar { margin-bottom: 10px; }
+.rep-sub { padding-left: 16px; border-left: 2px solid var(--ink-200); margin-bottom: 8px; }
+.rep-row { display: grid; grid-template-columns: 1fr auto auto auto; gap: 14px; align-items: center; padding: 10px 0; border-top: 1px solid var(--ink-200); }
+.table-wrap { overflow-x: auto; }
+.rep-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+.rep-table th, .rep-table td { padding: 8px 10px; text-align: right; border-top: 1px solid var(--ink-200); white-space: nowrap; }
+.rep-table th:first-child, .rep-table td:last-child, .rep-table thead th:last-child { text-align: left; }
+.rep-table thead th { color: var(--ink-500); font-weight: 600; border-top: 0; }
+.bill-form { display: grid; grid-template-columns: 2fr 1fr 90px 1fr auto; gap: 8px; margin: 14px 0 10px; }
+.bill-form input, .bill-form select { padding: 8px 10px; border-radius: var(--radius-sm); border: 1px solid var(--ink-300); background: var(--bg-soft); font-size: 0.86rem; min-width: 0; width: 100%; }
+.split-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; margin-bottom: 16px; background: var(--ink-100); }
+.split-bar i { display: block; height: 100%; }
+.split-cats { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 8px; }
+.link-btn { color: var(--brand); }
+@media (max-width: 760px) { .rep-row { grid-template-columns: 1fr auto; } .bill-form { grid-template-columns: 1fr 1fr; } .bill-form input:first-child { grid-column: 1 / -1; } .rep-days { margin-left: 0; } }
+.chip-info { background: var(--ink-100); color: var(--ink-700); }
+
+/* Categories, transfers */
+.type-toggle { grid-template-columns: repeat(4, 1fr); }
+.type-btn { padding: 8px 4px; }
+.type-btn.active.transfer { background: var(--bg-card); color: var(--ink-700); box-shadow: var(--shadow-sm); }
+.text-transfer { color: var(--ink-500); }
+.split-group { margin-top: 12px; }
+.split-gname { font-size: 0.76rem; font-weight: 700; color: var(--ink-500); text-transform: uppercase; letter-spacing: 0.04em; }
+.split-group .split-cats { margin: 6px 0 0; }
+
 </style>
 </head>
 <body>
@@ -862,6 +938,19 @@ button, input, select {
 
     <section class="card plan-card" id="planCard" aria-label="Monthly plan"></section>
 
+    <section class="card" id="reportsCard" aria-labelledby="reportsHeading">
+      <div class="card-header">
+        <h2 id="reportsHeading">Reports</h2>
+        <div class="filter-pills report-tabs" id="reportTabs">
+          <button type="button" class="filter-pill active" data-report="cashflow">Cash flow</button>
+          <button type="button" class="filter-pill" data-report="utility">Utility trends</button>
+          <button type="button" class="filter-pill" data-report="due">Due tracker</button>
+          <button type="button" class="filter-pill" data-report="split">Fixed vs flexible</button>
+        </div>
+      </div>
+      <div id="reportBody"></div>
+    </section>
+
     <!-- Main Dashboard Grid -->
     <div class="dashboard-grid">
       <!-- Left Column: Entry Form + Expense Breakdown -->
@@ -878,6 +967,7 @@ button, input, select {
               <button type="button" class="type-btn active expense" data-type="expense">Expense</button>
               <button type="button" class="type-btn income" data-type="income">Income</button>
               <button type="button" class="type-btn invest" data-type="invest">Invest</button>
+              <button type="button" class="type-btn transfer" data-type="transfer">Transfer</button>
             </div>
 
             <div class="form-row-2">
@@ -947,6 +1037,7 @@ button, input, select {
             <div class="legend">
               <span><i class="dot dot-income"></i>Income</span>
               <span><i class="dot dot-expense"></i>Expense</span>
+              <span><i class="dot dot-invest"></i>Invested</span>
             </div>
           </div>
           <div class="trend-chart" id="trendChart"></div>
@@ -980,6 +1071,7 @@ button, input, select {
               <button type="button" class="filter-pill" data-filter="income">Income</button>
               <button type="button" class="filter-pill" data-filter="expense">Expenses</button>
               <button type="button" class="filter-pill" data-filter="invest">Invested</button>
+              <button type="button" class="filter-pill" data-filter="transfer">Transfers</button>
             </div>
             <div class="ledger-search-group">
               <select id="categoryFilterSelect" class="select-compact" aria-label="Filter by category">
@@ -1027,23 +1119,40 @@ button, input, select {
   <script>
 'use strict';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const CATS = {
-  expense: ['Housing', 'Food', 'Transport', 'Bills', 'Health', 'Shopping', 'Entertainment', 'Miscellaneous'],
-  income: ['Support from sons', 'Salary', 'Pension', 'Interest', 'Other'],
-  invest: ['Mutual Fund / SIP', 'Stocks', 'FD / RD', 'Gold', 'PPF / NPS', 'Other']
+const GROUPS = {
+  'Housing & Shelter': ['Rent / Home Loan EMI', 'Society / Apartment Maintenance', 'Property Tax & Municipal Fees', 'Home Repairs & Maintenance'],
+  'Utilities & Telecom': ['Electricity', 'Water', 'Cooking Gas', 'Internet & Broadband', 'Mobile & DTH'],
+  'Groceries & Kitchen': ['Staples & Provisions', 'Fresh Produce & Dairy', 'Household Consumables', 'Drinking Water'],
+  'Domestic Help & Services': ['Maid / Housekeeping', 'Cook & Nanny', 'Driver / Car Wash', 'Laundry & Ironing'],
+  'Transport & Vehicle': ['Fuel', 'Public Transit & Cabs', 'Vehicle Maintenance & Insurance'],
+  'Health & Medical': ['Doctor Consultations & Diagnostics', 'Medicines & Pharmacy', 'Health Insurance'],
+  'Family, Kids & Personal Care': ['Education & Childcare', 'Personal Care & Grooming', 'Clothing & Footwear', 'Eldercare / Parent Support'],
+  'Lifestyle, Dining & Subscriptions': ['Dining Out & Food Delivery', 'Entertainment & OTT', 'Gifts, Festivals & Donations', 'Travel & Vacations'],
+  'Financial Commitments': ['Term Life Insurance', 'Other Loan EMIs'],
+  'Other': ['Miscellaneous']
 };
-const COL = ['#0f766e', '#e11d48', '#d97706', '#6366f1', '#0ea5e9', '#c026d3', '#65a30d', '#64748b'];
+const CATS = {
+  expense: Object.values(GROUPS).flat(),
+  income: ['Support from sons', 'Salary', 'Pension', 'Interest', 'Other'],
+  invest: ['Mutual Fund / SIP', 'Stocks', 'FD / RD', 'Gold', 'PPF / NPS', 'Other'],
+  transfer: ['Credit Card Bill Settlement', 'Other Transfer']
+};
+const groupOf = c => Object.keys(GROUPS).find(g => GROUPS[g].includes(c)) || 'Other';
+const catOptions = (type, sel) => (type === 'expense' ? Object.entries(GROUPS).map(([g, l]) => `<optgroup label="${esc(g)}">${l.map(c => `<option ${c === sel ? 'selected' : ''}>${esc(c)}</option>`).join('')}</optgroup>`).join('') : CATS[type].map(c => `<option ${c === sel ? 'selected' : ''}>${esc(c)}</option>`).join(''));
+const COL = ['#4f7cc4', '#fc9a32', '#68ae5c', '#8b6fd6', '#2bb0c9', '#e0607a', '#9aa0a8', '#c9a227'];
 const SYM = { INR: '₹', USD: '$', EUR: '€' };
 const KEY = 'finance-tracker-v2';
 
 let S = { tx: [], budget: 30000, cur: 'INR', dark: matchMedia('(prefers-color-scheme: dark)').matches };
 try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
-const nowYM = () => new Date().toISOString().slice(0, 7);
-function normalize() { S.plan = Object.assign({ start: '2027-01', income: 0, invMin: 20, invMax: 30, misc: 2000 }, S.plan); S.goals = S.goals || []; }
+const localISO = d => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+const today = () => localISO(new Date());
+const nowYM = () => today().slice(0, 7);
+function normalize() { S.plan = Object.assign({ start: '2027-01', income: 0, invMin: 20, invMax: 30, misc: 2000 }, S.plan); S.goals = S.goals || []; S.bills = S.bills || []; }
 normalize();
 const MODES = ['Gpay SBI KM', 'Phonepe SBI SL', 'ICICI Bank', 'Credit Card'];
 const guessMode = s => /credit card/.test(s) ? 'Credit Card' : /icici/.test(s) ? 'ICICI Bank' : /phonepe|phone pe/.test(s) ? 'Phonepe SBI SL' : /gpay|google pay/.test(s) ? 'Gpay SBI KM' : '';
-const CLS = { income: 'text-income', expense: 'text-expense', invest: 'text-invest' }, SGN = { income: '+', expense: '−', invest: '→ ' };
+const CLS = { income: 'text-income', expense: 'text-expense', invest: 'text-invest', transfer: 'text-transfer' }, SGN = { income: '+', expense: '−', invest: '→ ', transfer: '⇄ ' };
 const T = { ym: nowYM() < S.plan.start ? S.plan.start : nowYM(), type: 'expense', filter: 'all', cat: 'all', q: '', sort: 'dateDesc', edit: null };
 
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
@@ -1053,7 +1162,6 @@ const sum = a => a.reduce((t, x) => t + x.amount, 0);
 const inM = ym => S.tx.filter(t => t.date.startsWith(ym));
 const shift = (ym, d) => { const [y, m] = ym.split('-').map(Number); const dt = new Date(y, m - 1 + d, 1); return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0'); };
 const mLabel = ym => new Date(ym + '-01T00:00').toLocaleString('en', { month: 'short', year: 'numeric' });
-const today = () => new Date().toISOString().slice(0, 10);
 const defaultDate = () => today().startsWith(T.ym) ? today() : T.ym + '-01';
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(16).slice(2));
 
@@ -1096,7 +1204,7 @@ function render() {
   bar.style.width = Math.min(pct, 100) + '%';
   bar.style.background = pct > 100 ? 'var(--expense)' : pct > 80 ? 'var(--amber)' : 'var(--brand)';
   $('#kpiBudgetSub').innerHTML = P.spendable > 0
-    ? (pct > 100 ? `<span class="text-expense">Over by ${fmt(E - P.spendable)}</span>` : `${Math.round(pct)}% of ${fmt(P.spendable)} spendable · ${fmt(P.spendable - E)} left`) + delta(E, pE, true)
+    ? (pct > 100 ? chip('bad', 'Over budget') : pct > 80 ? chip('warn', 'Near limit') : chip('ok', 'On track')) + ' ' + (pct > 100 ? `<span class="text-expense">Over by ${fmt(E - P.spendable)}</span>` : `${Math.round(pct)}% of ${fmt(P.spendable)} spendable · ${fmt(P.spendable - E)} left`) + delta(E, pE, true)
     : 'Set your monthly support in Plan';
 
   $('#kpiBalance').textContent = fmt(B);
@@ -1104,43 +1212,43 @@ function render() {
   $('#savingsRatePill').textContent = (I ? Math.round(B / I * 100) : 0) + '% saved';
   $('#kpiBalanceSub').textContent = B < 0 ? 'You spent more than you earned' : fmt(P.inv) + ' of this is invested';
 
-  const by = {}; exp.forEach(t => by[t.category] = (by[t.category] || 0) + t.amount);
+  const by = {}; exp.forEach(t => { const g = groupOf(t.category); by[g] = (by[g] || 0) + t.amount; });
   const cats = Object.entries(by).sort((a, b) => b[1] - a[1]);
+  const TONES = ['#4f7cc4', '#2bb0c9', '#8b6fd6', '#8a94a6', '#c3c8d0'];
+  const shown = cats.slice(0, 4); if (cats.length > 4) shown.push([`Others (${cats.length - 4})`, cats.slice(4).reduce((t, c) => t + c[1], 0)]);
   $('#kpiTopCategory').textContent = cats[0] ? cats[0][0] : '—';
   $('#topCategoryPct').textContent = cats[0] ? Math.round(cats[0][1] / E * 100) + '%' : '0%';
   $('#kpiTopCategorySub').textContent = cats[0] ? fmt(cats[0][1]) + ' spent' : 'Add expenses to view breakdown';
   $('#breakdownTotalLabel').textContent = fmt(E) + ' total';
 
   const C = 2 * Math.PI * 50; let off = 0;
-  $('#donutChart').innerHTML = cats.length
-    ? `<svg viewBox="0 0 140 140" width="150" height="150" role="img" aria-label="Expense breakdown"><g transform="rotate(-90 70 70)">${cats.map(([c, v], i) => {
-        const l = v / E * C, s = `<circle cx="70" cy="70" r="50" fill="none" stroke="${COL[i % 8]}" stroke-width="22" stroke-dasharray="${l} ${C - l}" stroke-dashoffset="${-off}"><title>${esc(c)}: ${fmt(v)}</title></circle>`;
+  $('#donutChart').innerHTML = shown.length
+    ? `<svg viewBox="0 0 140 140" width="150" height="150" role="img" aria-label="Expense breakdown"><g transform="rotate(-90 70 70)">${shown.map(([c, v], i) => {
+        const l = v / E * C, s = `<circle cx="70" cy="70" r="50" fill="none" stroke="${TONES[i]}" stroke-width="22" stroke-dasharray="${l} ${C - l}" stroke-dashoffset="${-off}"><title>${esc(c)}: ${fmt(v)}</title></circle>`;
         off += l; return s;
       }).join('')}</g></svg>`
     : '<span class="muted-label">No expenses yet</span>';
-  $('#categoryBars').innerHTML = cats.map(([c, v], i) =>
-    `<div class="cat-row"><div class="cat-row-top"><span><i class="dot" style="background:${COL[i % 8]}"></i>${esc(c)}</span><span>${fmt(v)} · ${Math.round(v / E * 100)}%</span></div><div class="cat-track"><div class="cat-fill" style="width:${v / E * 100}%;background:${COL[i % 8]}"></div></div></div>`).join('');
+  $('#categoryBars').innerHTML = shown.map(([c, v], i) =>
+    `<div class="cat-row"><div class="cat-row-top"><span><i class="dot" style="background:${TONES[i]}"></i>${esc(c)}</span><span>${fmt(v)} · ${Math.round(v / E * 100)}%</span></div><div class="cat-track"><div class="cat-fill" style="width:${v / E * 100}%;background:${TONES[i]}"></div></div></div>`).join('');
 
   // 6-month trend
   const ms = [...Array(6)].map((_, i) => shift(T.ym, i - 5));
-  const data = ms.map(m => { const a = inM(m); return [sum(a.filter(t => t.type === 'income')), sum(a.filter(t => t.type === 'expense'))]; });
-  const mx = Math.max(1, ...data.flat()), h = v => v / mx * 140;
-  $('#trendChart').innerHTML = `<svg viewBox="0 0 600 190" role="img" aria-label="Six month income versus expenditure">${data.map((d, i) => {
-    const x = i * 100 + 14;
-    return `<rect x="${x}" y="${150 - h(d[0])}" width="34" height="${h(d[0])}" rx="4" fill="var(--income)"><title>${mLabel(ms[i])} income ${fmt(d[0])}</title></rect>
-<rect x="${x + 38}" y="${150 - h(d[1])}" width="34" height="${h(d[1])}" rx="4" fill="var(--expense)"><title>${mLabel(ms[i])} expense ${fmt(d[1])}</title></rect>
-<text x="${x + 36}" y="172" text-anchor="middle" font-size="11" fill="var(--ink-500)">${mLabel(ms[i])}</text>`;
+  const data = ms.map(m => { const a = inM(m), g = t => sum(a.filter(x => x.type === t)); return [g('income'), g('expense'), g('invest')]; });
+  const mx = Math.max(1, ...data.flat()), h = v => v / mx * 140, fills = ['var(--income)', 'var(--expense)', 'var(--invest)'], names = ['income', 'expense', 'invested'];
+  $('#trendChart').innerHTML = `<svg viewBox="0 0 600 190" role="img" aria-label="Six month income, expense and invested">${data.map((d, i) => {
+    const x = i * 100 + 8;
+    return d.map((v, k) => `<rect x="${x + k * 30}" y="${150 - h(v)}" width="26" height="${h(v)}" rx="4" fill="${fills[k]}"><title>${mLabel(ms[i])} ${names[k]} ${fmt(v)}</title></rect>`).join('') + `<text x="${x + 43}" y="172" text-anchor="middle" font-size="11" fill="var(--ink-500)">${mLabel(ms[i])}</text>`;
   }).join('')}</svg>`;
 
   const now = new Date(), dim = new Date(+T.ym.slice(0, 4), +T.ym.slice(5), 0).getDate();
-  $('#insight').textContent = T.ym === now.toISOString().slice(0, 7) && E > 0 && now.getDate() > 2
+  $('#insight').textContent = T.ym === nowYM() && E > 0 && now.getDate() > 2
     ? `At this pace you'll spend about ${fmt(E / now.getDate() * dim)} by month-end`
     : 'Cashflow overview ending in the selected month';
 
-  renderPlan(P); renderGoals();
+  renderPlan(P); renderGoals(); renderReports();
   // ledger
   const all = [...new Set([...CATS.expense, ...CATS.income, ...CATS.invest])];
-  $('#categoryFilterSelect').innerHTML = '<option value="all">All Categories</option>' + all.map(c => `<option ${c === T.cat ? 'selected' : ''}>${c}</option>`).join('');
+  $('#categoryFilterSelect').innerHTML = '<option value="all">All Categories</option>' + catOptions('expense') + ['income', 'invest', 'transfer'].map(t => `<optgroup label="${{ income: 'Income', invest: 'Investments', transfer: 'Transfers' }[t]}">${catOptions(t)}</optgroup>`).join(''); $('#categoryFilterSelect').value = T.cat;
   $('#titleHints').innerHTML = [...new Set(S.tx.map(t => t.title))].slice(-40).map(t => `<option value="${esc(t)}">`).join('');
   const list = tx.filter(t => (T.filter === 'all' || t.type === T.filter) && (T.cat === 'all' || t.category === T.cat) &&
     (!T.q || (t.title + ' ' + (t.mode || '') + ' ' + (t.notes || '') + ' ' + t.category).toLowerCase().includes(T.q)));
@@ -1151,12 +1259,12 @@ function render() {
     : `<div class="empty-state">${tx.length ? 'No entries match these filters.' : 'Nothing logged for ' + mLabel(T.ym) + '. Add your first entry on the left.'}</div>`;
 }
 
-function fillCats(sel) { $('#txCategory').innerHTML = CATS[T.type].map(c => `<option>${c}</option>`).join(''); if (sel) $('#txCategory').value = sel; }
+function fillCats(sel) { $('#txCategory').innerHTML = catOptions(T.type); if (sel) $('#txCategory').value = sel; }
 function setType(t) {
   T.type = t;
   $$('.type-btn').forEach(b => b.classList.toggle('active', b.dataset.type === t));
   fillCats();
-  $('#saveTxBtn').textContent = (T.edit ? 'Save ' : 'Add ') + ({ income: 'Income', invest: 'Investment', expense: 'Expense' }[t]);
+  $('#saveTxBtn').textContent = (T.edit ? 'Save ' : 'Add ') + ({ income: 'Income', invest: 'Investment', expense: 'Expense', transfer: 'Transfer' }[t]);
 }
 function resetForm() {
   T.edit = null; $('#txForm').reset(); $('#txDate').value = defaultDate();
@@ -1191,7 +1299,7 @@ $('#ledgerList').onclick = e => {
     save(); render(); toast('Entry deleted', 'Undo', () => { S.tx.push(gone); save(); render(); });
   }
 };
-$('#typeFilterPills').onclick = e => { if (!e.target.dataset.filter) return; T.filter = e.target.dataset.filter; $$('.filter-pill').forEach(p => p.classList.toggle('active', p === e.target)); render(); };
+$('#typeFilterPills').onclick = e => { if (!e.target.dataset.filter) return; T.filter = e.target.dataset.filter; $$('#typeFilterPills .filter-pill').forEach(p => p.classList.toggle('active', p === e.target)); render(); };
 $('#categoryFilterSelect').onchange = e => { T.cat = e.target.value; render(); };
 $('#sortSelect').onchange = e => { T.sort = e.target.value; render(); };
 $('#searchInput').oninput = e => { T.q = e.target.value.trim().toLowerCase(); render(); };
@@ -1239,7 +1347,7 @@ $('#restoreBtn').onclick = () => $('#restoreFile').click();
 $('#restoreFile').onchange = async e => {
   try {
     const d = JSON.parse(await e.target.files[0].text()); if (!Array.isArray(d.tx)) throw 0;
-    const before = JSON.stringify(S); S = { ...S, ...d }; normalize(); save(); render();
+    const before = JSON.stringify(S); S = { ...S, ...d }; normalize(); migrateCats(); save(); render();
     toast(`Restored ${d.tx.length} entries`, 'Undo', () => { S = JSON.parse(before); save(); render(); });
   } catch { toast('That file is not a valid backup'); }
   e.target.value = '';
@@ -1261,6 +1369,7 @@ function planFor(ym) {
   const daysLeft = ym > nowYM() ? dim : ym < nowYM() ? 0 : dim - now.getDate() + 1;
   return { inc, exp, inv, base, spendable, miscSpent, daysLeft, invPct: base ? inv / base * 100 : 0 };
 }
+const chip = (lvl, text) => `<span class="chip chip-${lvl}">${{ ok: '✓', warn: '!', bad: '✕', info: '•' }[lvl]} ${text}</span>`;
 const meter = (pct, scale, col, band) => `<div class="meter"><i style="width:${Math.min(100, pct / scale * 100)}%;background:${col}"></i>${band ? `<b class="band" style="left:${band[0] / scale * 100}%;width:${(band[1] - band[0]) / scale * 100}%"></b>` : ''}</div>`;
 function renderPlan(P) {
   const pc = S.plan, el = $('#planCard');
@@ -1272,12 +1381,15 @@ function renderPlan(P) {
   const minA = P.base * pc.invMin / 100, maxA = P.base * pc.invMax / 100, need = Math.max(0, minA - P.inv), left = P.spendable - P.exp;
   const scale = Math.max(pc.invMax * 1.2, P.invPct + 2, 1), miscLeft = pc.misc - P.miscSpent;
   const daily = P.daysLeft > 0 ? left / P.daysLeft : null;
+  const stSpend = left < 0 ? chip('bad', 'Over plan') : chip('ok', 'Within plan');
+  const stInv = P.inv >= minA ? chip('ok', 'Goal met') : T.ym < nowYM() ? chip('bad', 'Below goal') : chip('warn', 'Needs ' + fmt(need));
+  const stMisc = miscLeft < 0 ? chip('bad', 'Over reserve') : P.miscSpent > pc.misc * 0.8 ? chip('warn', 'Nearly used') : chip('ok', 'Within reserve');
   const msg = (P.inv >= minA ? `Investment goal met: ${P.invPct.toFixed(0)}% of income invested.` : `Invest ${fmt(need)} more to reach ${pc.invMin}%.`) + (left < 0 ? ` Spending is ${fmt(-left)} over what leaves room for that.` : '');
   el.innerHTML = `<div class="card-header"><div><h2>Monthly plan</h2><p class="card-sub">Based on ${fmt(P.base)} ${P.inc >= pc.income ? 'income logged' : 'expected support'} for ${mLabel(T.ym)}</p></div><button type="button" class="btn btn-ghost btn-sm" data-plan>Edit plan</button></div>
   <div class="plan-grid">
-    <div><div class="plan-label">${daily === null ? 'Left this month' : 'Safe to spend per day'}</div><div class="plan-big ${left < 0 ? 'text-expense' : ''}">${fmt(Math.max(0, daily === null ? left : daily))}</div><div class="kpi-sub">${left < 0 ? 'Over by ' + fmt(-left) : fmt(left) + ' of ' + fmt(P.spendable) + ' left' + (daily === null ? '' : ' · ' + P.daysLeft + ' days to go')}</div></div>
-    <div><div class="plan-label">Invested (${pc.invMin}–${pc.invMax}% goal)</div><div class="plan-big">${fmt(P.inv)}</div>${meter(P.invPct, scale, 'var(--invest)', [pc.invMin, pc.invMax])}<div class="kpi-sub">Target ${fmt(minA)}–${fmt(maxA)} · ${P.invPct.toFixed(0)}% so far</div></div>
-    <div><div class="plan-label">Miscellaneous reserve</div><div class="plan-big">${fmt(P.miscSpent)} <small>/ ${fmt(pc.misc)}</small></div>${meter(P.miscSpent, pc.misc || 1, miscLeft < 0 ? 'var(--expense)' : 'var(--amber)')}<div class="kpi-sub">${miscLeft < 0 ? 'Over by ' + fmt(-miscLeft) : fmt(miscLeft) + ' still available'}</div></div>
+    <div><div class="plan-label">${daily === null ? 'Left this month' : 'Safe to spend per day'}</div><div class="plan-big ${left < 0 ? 'text-expense' : ''}">${fmt(Math.max(0, daily === null ? left : daily))}</div><div class="chip-row">${stSpend}</div><div class="kpi-sub">${left < 0 ? 'Over by ' + fmt(-left) : fmt(left) + ' of ' + fmt(P.spendable) + ' left' + (daily === null ? '' : ' · ' + P.daysLeft + ' days to go')}</div></div>
+    <div><div class="plan-label">Invested (${pc.invMin}–${pc.invMax}% goal)</div><div class="plan-big">${fmt(P.inv)}</div>${meter(P.invPct, scale, 'var(--invest)', [pc.invMin, pc.invMax])}<div class="chip-row">${stInv}</div><div class="kpi-sub">Target ${fmt(minA)}–${fmt(maxA)} · ${P.invPct.toFixed(0)}% so far</div></div>
+    <div><div class="plan-label">Miscellaneous reserve</div><div class="plan-big">${fmt(P.miscSpent)} <small>/ ${fmt(pc.misc)}</small></div>${meter(P.miscSpent, pc.misc || 1, miscLeft < 0 ? 'var(--expense)' : P.miscSpent > pc.misc * 0.8 ? 'var(--amber)' : 'var(--income)')}<div class="chip-row">${stMisc}</div><div class="kpi-sub">${miscLeft < 0 ? 'Over by ' + fmt(-miscLeft) : fmt(miscLeft) + ' still available'}</div></div>
   </div><p class="plan-msg">${msg}</p>`;
 }
 function openPlan() {
@@ -1307,17 +1419,43 @@ $('#goalList').onclick = e => {
 // ---------- Voice entry ----------
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 const MAP = {
-  expense: [['Food', /grocer|food|vegetable|milk|fruit|lunch|dinner|breakfast|restaurant|swiggy|zomato|tea|coffee/], ['Housing', /rent|maintenance|repair/], ['Transport', /auto|uber|ola|bus|metro|petrol|diesel|fuel|cab|train/], ['Bills', /electric|water|gas|internet|wifi|recharge|phone|mobile|bill|dth/], ['Health', /health|medic|doctor|hospital|pharmacy|tablet|clinic|test\b/], ['Shopping', /cloth|shop|amazon|flipkart|shoes/], ['Entertainment', /movie|netflix|outing|hotstar|game/]],
-  income: [['Support from sons', /\bson|support|allowance/], ['Salary', /salary/], ['Pension', /pension/], ['Interest', /interest|dividend/]],
-  invest: [['Mutual Fund / SIP', /sip|mutual/], ['Stocks', /stock|share/], ['FD / RD', /\bfd\b|\brd\b|deposit/], ['Gold', /gold/], ['PPF / NPS', /ppf|nps/]]
+  expense: [
+    ['Rent / Home Loan EMI', /rent|home loan|housing loan/], ['Society / Apartment Maintenance', /maintenance|apartment|society|rwa|association/],
+    ['Property Tax & Municipal Fees', /property tax|bbmp|municipal|house tax/], ['Home Repairs & Maintenance', /repair|plumb|electrician|paint|pest|carpent/],
+    ['Electricity', /electric|bescom|power bill/], ['Drinking Water', /ro|20 ?l|water can|can water|drinking water/], ['Water', /water|bwssb|tanker/],
+    ['Cooking Gas', /gas|lpg|cylinder|png/], ['Internet & Broadband', /internet|wi-?fi|broadband|fib(er|re)/], ['Mobile & DTH', /mobile|recharge|postpaid|prepaid|dth|tata ?play|airtel|jio/],
+    ['Fuel', /petrol|diesel|cng|fuel|ev charg/], ['Vehicle Maintenance & Insurance', /(car|bike|motor|vehicle) insurance|windshield|puc|fastag|toll|tyre|garage|car servic/],
+    ['Public Transit & Cabs', /uber|ola|cab|auto|metro|bus|train|rapido|taxi/],
+    ['Health Insurance', /health insurance|mediclaim|family floater/], ['Medicines & Pharmacy', /medicine|pharmacy|tablet|medplus/], ['Doctor Consultations & Diagnostics', /doctor|clinic|hospital|dental|lab|diagnos|test|tmt|ecg|scan|consult/],
+    ['Maid / Housekeeping', /maid|housekeep|house ?help/], ['Cook & Nanny', /cook|nanny|babysit/], ['Driver / Car Wash', /driver|car wash|car cleaning/], ['Laundry & Ironing', /laundry|ironing|dry ?clean|press/],
+    ['Fresh Produce & Dairy', /milk|vegetable|fruit|egg|meat|fish|chicken|dairy|curd/], ['Household Consumables', /detergent|cleaning|tissue|toiletr|soap|household/], ['Staples & Provisions', /grocer|provision|rice|atta|dal|spice|supermarket|dmart|bigbasket/],
+    ['Education & Childcare', /school|college|tuition|fees?|books|education/], ['Personal Care & Grooming', /salon|haircut|cosmetic|skincare|grooming|parlour/], ['Clothing & Footwear', /cloth|shirt|dress|shoe|footwear|apparel|shopping|amazon|flipkart/], ['Eldercare / Parent Support', /parent|mother|father|eldercare/],
+    ['Dining Out & Food Delivery', /swiggy|zomato|restaurant|cafe|dining|lunch|dinner|breakfast|pizza|biryani|tea|coffee/], ['Entertainment & OTT', /movie|netflix|prime|spotify|hotstar|gym|club|ott|outing/],
+    ['Gifts, Festivals & Donations', /gift|festival|wedding|temple|donation|charity|puja/], ['Travel & Vacations', /flight|hotel|vacation|trip|travel|resort|irctc/],
+    ['Term Life Insurance', /term (life )?insurance|life insurance|lic/], ['Other Loan EMIs', /emi|loan|installment/]
+  ],
+  income: [['Support from sons', /son|support|allowance/], ['Salary', /salary/], ['Pension', /pension/], ['Interest', /interest|dividend/]],
+  invest: [['Mutual Fund / SIP', /sip|mutual/], ['Stocks', /stock|share/], ['FD / RD', /fd|rd|deposit/], ['Gold', /gold/], ['PPF / NPS', /ppf|nps/]],
+  transfer: [['Credit Card Bill Settlement', /credit card|card bill|card payment|settle/]]
 };
+const DEFCAT = { expense: 'Miscellaneous', transfer: 'Other Transfer' };
+const LEGACY = { housing: 'Rent / Home Loan EMI', 'housing & rent': 'Rent / Home Loan EMI', food: 'Staples & Provisions', groceries: 'Staples & Provisions', transport: 'Public Transit & Cabs', bills: 'Miscellaneous', health: 'Doctor Consultations & Diagnostics', healthcare: 'Doctor Consultations & Diagnostics', shopping: 'Clothing & Footwear', entertainment: 'Entertainment & OTT', other: 'Miscellaneous' };
+function migrateCats() {
+  S.tx.forEach(t => {
+    if (t.type !== 'expense' || CATS.expense.includes(t.category)) return;
+    const hit = MAP.expense.find(([, re]) => re.test((t.title + ' ' + (t.notes || '')).toLowerCase()));
+    t.category = hit ? hit[0] : (LEGACY[String(t.category).toLowerCase()] || 'Miscellaneous');
+  });
+  S.bills.forEach(b => { if (!CATS.expense.includes(b.category) && !CATS.transfer.includes(b.category)) b.category = ([...MAP.transfer, ...MAP.expense].find(([, re]) => re.test(b.name.toLowerCase())) || ['Miscellaneous'])[0]; });
+  if (S.fixedCats && S.fixedCats.some(c => !CATS.expense.includes(c))) delete S.fixedCats;
+}
 function parseSpeech(txt) {
   const s = txt.toLowerCase(), m = s.match(/(\d[\d,]*(?:\.\d+)?)\s*(k\b|thousand|lakhs?)?/); if (!m) return null;
   let amount = parseFloat(m[1].replace(/,/g, '')); if (m[2]) amount *= /^k|thousand/.test(m[2]) ? 1e3 : 1e5;
-  const type = /invest|\bsip\b|mutual fund|stock|shares|fixed deposit|\bfd\b|\brd\b|\bgold\b|\bppf\b|\bnps\b/.test(s) ? 'invest' : /\b(got|received|credited|salary|pension|interest|allowance|income)\b|from (my )?sons?\b/.test(s) ? 'income' : 'expense';
-  const category = (MAP[type].find(([, r]) => r.test(s)) || [type === 'expense' ? 'Miscellaneous' : 'Other'])[0];
+  const type = /credit card (bill|payment)|card bill|bill settlement/.test(s) ? 'transfer' : /invest|\bsip\b|mutual fund|stock|shares|fixed deposit|\bfd\b|\brd\b|\bgold\b|\bppf\b|\bnps\b/.test(s) ? 'invest' : /\b(got|received|credited|salary|pension|interest|allowance|income)\b|from (my )?sons?\b/.test(s) ? 'income' : 'expense';
+  const category = (MAP[type].find(([, r]) => r.test(s)) || [DEFCAT[type] || 'Other'])[0];
   const d = new Date(); if (/yesterday/.test(s)) d.setDate(d.getDate() - 1);
-  const date = /yesterday/.test(s) ? d.toISOString().slice(0, 10) : defaultDate();
+  const date = /yesterday/.test(s) ? localISO(d) : defaultDate();
   return { id: uid(), type, amount, date, title: txt.trim().replace(/^./, c => c.toUpperCase()), category, mode: guessMode(s), notes: 'Voice', recurring: false };
 }
 $('#micBtn').onclick = () => {
@@ -1330,7 +1468,7 @@ $('#micBtn').onclick = () => {
     const heard = e.results[0][0].transcript, rec = parseSpeech(heard);
     if (!rec) { toast(`Heard "${heard}" but no amount. Try "spent 250 on groceries"`); return; }
     S.tx.push(rec); save(); T.ym = rec.date.slice(0, 7); render();
-    toast(`${rec.type === 'income' ? 'Income' : rec.type === 'invest' ? 'Invested' : 'Spent'} ${fmt(rec.amount)} · ${rec.category}`, 'Undo', () => { S.tx = S.tx.filter(t => t.id !== rec.id); save(); render(); });
+    toast(`${rec.type === 'income' ? 'Income' : rec.type === 'invest' ? 'Invested' : rec.type === 'transfer' ? 'Transferred' : 'Spent'} ${fmt(rec.amount)} · ${rec.category}`, 'Undo', () => { S.tx = S.tx.filter(t => t.id !== rec.id); save(); render(); });
   };
   r.start();
 };
@@ -1379,7 +1517,7 @@ async function driveLoad() {
     const r = await fetch(`https://www.googleapis.com/drive/v3/files/${f.id}?alt=media`, { headers: { Authorization: 'Bearer ' + t } });
     if (!r.ok) throw new Error('Download failed (' + r.status + ')');
     const d = await r.json(); if (!Array.isArray(d.tx)) throw new Error('That Drive file is not a valid backup');
-    const before = JSON.stringify(S); S = { ...S, ...d, clientId: S.clientId }; normalize(); save(); localStorage.setItem(LAST, new Date().toISOString()); render();
+    const before = JSON.stringify(S); S = { ...S, ...d, clientId: S.clientId }; normalize(); migrateCats(); save(); localStorage.setItem(LAST, new Date().toISOString()); render();
     dstat('Loaded from Drive ✓'); toast(`Loaded ${d.tx.length} entries`, 'Undo', () => { S = JSON.parse(before); save(); render(); });
   } catch (e) { dstat(''); toast(e.message); }
 }
@@ -1419,12 +1557,12 @@ function importCSV(text) {
     if (ci.dr >= 0 || ci.cr >= 0) { const d = num(g(ci.dr)), c = num(g(ci.cr)); if (d > 0) { amt = d; type = 'expense'; } else if (c > 0) { amt = c; type = 'income'; } }
     else { const a = num(g(ci.amt)); amt = Math.abs(a); type = a < 0 ? 'expense' : 'income'; }
     const tv = g(ci.type).toLowerCase();
-    if (/^(income|credit|cr|deposit)/.test(tv)) type = 'income'; else if (/^invest/.test(tv)) type = 'invest'; else if (/^(expense|debit|dr|withdraw)/.test(tv)) type = 'expense';
+    if (/^(income|credit|cr|deposit)/.test(tv)) type = 'income'; else if (/^invest/.test(tv)) type = 'invest'; else if (/^transfer/.test(tv)) type = 'transfer'; else if (/^(expense|debit|dr|withdraw)/.test(tv)) type = 'expense';
     if (!date || !(amt > 0) || !type) { bad++; return; }
     const title = g(ci.title).replace(/^'(?=[=+\-@])/, '') || 'Imported entry', s = (title + ' ' + g(ci.cat)).toLowerCase();
-    const ALIAS = { groceries: 'Food', healthcare: 'Health', 'housing & rent': 'Housing', rent: 'Housing', utilities: 'Bills' }, cl = g(ci.cat).toLowerCase();
+    const ALIAS = {}, cl = g(ci.cat).toLowerCase();
     const given = CATS[type].find(c => c.toLowerCase() === (ALIAS[cl] || cl).toLowerCase());
-    const category = given || (MAP[type].find(([, re]) => re.test(s)) || [type === 'expense' ? 'Miscellaneous' : 'Other'])[0];
+    const category = given || (MAP[type].find(([, re]) => re.test(s)) || [type === 'expense' ? (LEGACY[g(ci.cat).toLowerCase()] || 'Miscellaneous') : (DEFCAT[type] || 'Other')])[0];
     const key = [date, type, amt, title.toLowerCase()].join('|');
     if (seen.has(key)) { dup++; return; } seen.add(key);
     add.push({ id: uid(), type, amount: amt, date, title, category, mode: MODES.find(m => m.toLowerCase() === g(ci.mode).toLowerCase()) || guessMode((g(ci.mode) + ' ' + g(ci.note)).toLowerCase()), notes: g(ci.note).replace(/^'(?=[=+\-@])/, ''), recurring: /^(yes|true|1)/i.test(g(ci.rec)) });
@@ -1443,6 +1581,105 @@ $('#importFile').onchange = async e => {
   e.target.value = '';
 };
 
+// ---------- Reports ----------
+T.report = 'cashflow'; T.dueDays = 15;
+const UTIL = MAP.expense.filter(([c]) => GROUPS['Utilities & Telecom'].includes(c));
+const utilityOf = t => { if (t.type !== 'expense') return null; if (GROUPS['Utilities & Telecom'].includes(t.category)) return t.category; const u = UTIL.find(([, re]) => re.test((t.title + ' ' + t.category).toLowerCase())); return u ? u[0] : null; };
+const sumBy = (ym, f) => sum(inM(ym).filter(f));
+const FLEX = ['Personal Care & Grooming', 'Clothing & Footwear', 'Dining Out & Food Delivery', 'Entertainment & OTT', 'Gifts, Festivals & Donations', 'Travel & Vacations', 'Miscellaneous'];
+const fixedSet = () => new Set(S.fixedCats || CATS.expense.filter(c => !FLEX.includes(c)));
+const shortM = ym => mLabel(ym).split(' ')[0];
+
+function repCash() {
+  const I = sumBy(T.ym, t => t.type === 'income'), E = sumBy(T.ym, t => t.type === 'expense'), V = sumBy(T.ym, t => t.type === 'invest');
+  const pm = shift(T.ym, -1), pNet = sumBy(pm, t => t.type === 'income') - sumBy(pm, t => t.type === 'expense');
+  const out = E + V, net = I - E, scale = Math.max(I, out, 1);
+  if (!I && !out) return '<div class="empty-state">No entries for ' + mLabel(T.ym) + ' yet.</div>';
+  const ok = E <= I;
+  const bar = (label, val, col) => `<div class="rep-bar"><div class="cat-row-top"><span>${label}</span><b>${fmt(val)}</b></div>${meter(val, scale, col)}</div>`;
+  return `<div class="rep-verdict">${ok ? chip('ok', 'Within your means') : chip('bad', 'Overspent')} <span>${ok ? `You spent ${fmt(E)} of ${fmt(I)} income (${I ? Math.round(E / I * 100) : 0}%).` : `You spent ${fmt(E - I)} more than you earned.`}</span></div>
+  ${bar('Total income', I, 'var(--income)')}${bar('Total outflow (spent + invested)', out, 'var(--expense)')}
+  <div class="rep-sub">${bar('Spent on living costs', E, 'var(--expense)')}${bar('Invested', V, 'var(--invest)')}</div>
+  <div class="plan-msg"><b>Net savings: <span class="${net < 0 ? 'text-expense' : 'text-income'}">${fmt(net)}</span></b> (income minus spending, ${fmt(V)} of it invested). Cash left after investing: ${fmt(I - out)}. ${pNet || sumBy(pm, t => t.type === 'income') ? `Last month: ${fmt(pNet)}.` : ''}</div>`;
+}
+
+function repUtil() {
+  const ms = [...Array(6)].map((_, i) => shift(T.ym, i - 5)), map = {};
+  ms.forEach(m => inM(m).forEach(t => { const u = utilityOf(t); if (!u) return; map[u] = map[u] || {}; map[u][m] = (map[u][m] || 0) + t.amount; }));
+  const names = Object.keys(map);
+  if (!names.length) return '<div class="empty-state">No utility bills found yet. Name entries like "Electricity", "Water", "Internet" or "Gas", or use the Bills category.</div>';
+  const rows = names.map(u => {
+    const v = ms.map(m => map[u][m] || 0), cur = v[5], prior = v.slice(0, 5).filter(x => x > 0).slice(-3), base = prior.length ? prior.reduce((a, b) => a + b, 0) / prior.length : 0;
+    let st = chip('info', 'New');
+    if (base) st = !cur ? (T.ym === nowYM() ? chip('warn', 'Not paid yet') : chip('bad', 'Missing this month')) : cur > base * 1.25 && cur - base >= 100 ? chip('warn', '▲ ' + Math.round((cur / base - 1) * 100) + '% above usual') : chip('ok', 'Normal');
+    return `<tr><th scope="row">${esc(u)}</th>${v.map(x => `<td>${x ? fmt(x) : '–'}</td>`).join('')}<td>${st}</td></tr>`;
+  });
+  return `<div class="table-wrap"><table class="rep-table"><thead><tr><th>Utility</th>${ms.map(m => `<th>${shortM(m)}</th>`).join('')}<th>Status</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>
+  <p class="card-sub">Flags a bill more than 25% above its average of the last 3 months, or one that normally appears but has no payment this month (a possible missed auto-debit).</p>`;
+}
+
+function dueItems(days) {
+  const now = new Date(), t0 = today(), end = localISO(new Date(now.getFullYear(), now.getMonth(), now.getDate() + days)), out = [];
+  S.bills.forEach(b => [nowYM(), shift(nowYM(), 1)].forEach(ym => {
+    const [y, m] = ym.split('-').map(Number), dim = new Date(y, m, 0).getDate(), due = ym + '-' + String(Math.min(b.day, dim)).padStart(2, '0');
+    const paid = S.tx.some(t => (t.type === 'expense' || t.type === 'transfer') && t.date.startsWith(ym) && t.title.toLowerCase().includes(b.name.toLowerCase()));
+    const overdue = !paid && due < t0;
+    if (overdue ? ym === nowYM() : (due >= t0 && due <= end)) out.push({ b, due, paid, overdue, diff: Math.round((new Date(due + 'T00:00') - new Date(t0 + 'T00:00')) / 864e5) });
+  }));
+  return out.sort((a, c) => a.due.localeCompare(c.due));
+}
+function repDue() {
+  const days = T.dueDays, items = dueItems(days), pend = items.filter(i => !i.paid), od = items.filter(i => i.overdue);
+  const rows = items.map(i => {
+    const st = i.paid ? chip('ok', 'Paid') : i.overdue ? chip('bad', 'Overdue by ' + -i.diff + 'd') : i.diff <= 3 ? chip('warn', i.diff === 0 ? 'Due today' : 'Due in ' + i.diff + 'd') : chip('info', 'Due in ' + i.diff + 'd');
+    return `<div class="rep-row"><div><b>${esc(i.b.name)}</b><div class="tx-meta">${new Date(i.due + 'T00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })} · ${esc(i.b.category)}</div></div><div class="tx-amount">${fmt(i.b.amount)}</div><div>${st}</div><div>${i.paid ? '' : `<button type="button" class="btn btn-ghost btn-sm" data-paid="${i.b.id}" data-due="${i.due}">Mark paid</button>`}</div></div>`;
+  }).join('');
+  return `<div class="rep-verdict">${od.length ? chip('bad', od.length + ' overdue') : pend.length ? chip('warn', pend.length + ' pending') : chip('ok', 'All clear')} <span>${pend.length ? fmt(sum(pend.map(i => ({ amount: i.b.amount })))) + ' still to pay in the next ' + days + ' days.' : 'Nothing pending in the next ' + days + ' days.'}</span>
+    <span class="rep-days"><button type="button" class="filter-pill ${days === 7 ? 'active' : ''}" data-days="7">7 days</button><button type="button" class="filter-pill ${days === 15 ? 'active' : ''}" data-days="15">15 days</button></span></div>
+  ${rows || '<div class="empty-state">' + (S.bills.length ? 'No bills due in this window.' : 'Add your regular bills below to track due dates.') + '</div>'}
+  <form id="billForm" class="bill-form"><input type="text" id="billName" placeholder="Bill, e.g. Electricity" aria-label="Bill name" /><input type="number" id="billAmt" min="1" step="any" placeholder="Amount" aria-label="Amount" /><input type="number" id="billDay" min="1" max="31" placeholder="Due day" aria-label="Due day of month" /><select id="billCat" aria-label="Category">${catOptions('expense', 'Electricity')}<optgroup label="Transfers">${catOptions('transfer')}</optgroup></select><button type="submit" class="btn btn-primary btn-sm">Add bill</button></form>
+  ${S.bills.length ? `<p class="card-sub">Tracked: ${S.bills.map(b => `${esc(b.name)} (${b.day}) <button type="button" class="link-btn" data-delbill="${b.id}" aria-label="Remove ${esc(b.name)}">remove</button>`).join(' · ')}</p>` : ''}
+  <p class="card-sub">A bill counts as paid when an expense with its name exists in that month, or when you click Mark paid.</p>`;
+}
+
+function repSplit() {
+  const fx = fixedSet(), by = {}; let F = 0, D = 0;
+  inM(T.ym).filter(t => t.type === 'expense').forEach(t => { by[t.category] = (by[t.category] || 0) + t.amount; fx.has(t.category) ? F += t.amount : D += t.amount; });
+  const tot = F + D;
+  if (!tot) return '<div class="empty-state">No expenses for ' + mLabel(T.ym) + ' yet.</div>';
+  const I = sumBy(T.ym, t => t.type === 'income'), pct = I ? F / I * 100 : null;
+  return `<div class="split-bar" role="img" aria-label="Essential ${Math.round(F / tot * 100)}%, flexible ${Math.round(D / tot * 100)}%"><i style="width:${F / tot * 100}%;background:#4f7cc4"></i><i style="width:${D / tot * 100}%;background:#c3c8d0"></i></div>
+  <div class="plan-grid"><div><div class="plan-label"><i class="dot" style="background:#4f7cc4"></i>Essential / fixed</div><div class="plan-big">${fmt(F)}</div><div class="kpi-sub">${Math.round(F / tot * 100)}% of spending${pct !== null ? ' · ' + Math.round(pct) + '% of income' : ''}</div></div>
+  <div><div class="plan-label"><i class="dot" style="background:#c3c8d0"></i>Flexible / lifestyle</div><div class="plan-big">${fmt(D)}</div><div class="kpi-sub">${Math.round(D / tot * 100)}% of spending</div></div>
+  <div><div class="plan-label">If you needed to cut back</div><div class="plan-big">${fmt(D * 0.25)}</div><div class="kpi-sub">saved by trimming flexible spending 25%</div></div></div>
+  ${Object.entries(GROUPS).map(([g, l]) => `<div class="split-group"><div class="split-gname">${esc(g)}</div><div class="split-cats">${l.map(c => `<button type="button" class="filter-pill ${fx.has(c) ? 'active' : ''}" data-togglefixed="${esc(c)}" aria-pressed="${fx.has(c)}" title="Click to move between essential and flexible">${esc(c)}${by[c] ? ': ' + fmt(by[c]) : ''}</button>`).join('')}</div></div>`).join('')}
+  <p class="card-sub">Filled categories count as essential. Click a category to move it between essential and flexible.</p>`;
+}
+
+function renderReports() {
+  $$('#reportTabs .filter-pill').forEach(p => p.classList.toggle('active', p.dataset.report === T.report));
+  $('#reportBody').innerHTML = { cashflow: repCash, utility: repUtil, due: repDue, split: repSplit }[T.report]();
+}
+$('#reportTabs').onclick = e => { const b = e.target.closest('[data-report]'); if (b) { T.report = b.dataset.report; renderReports(); } };
+$('#reportBody').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.days) { T.dueDays = +b.dataset.days; renderReports(); }
+  if (b.dataset.togglefixed) { const s = fixedSet(), c = b.dataset.togglefixed; s.has(c) ? s.delete(c) : s.add(c); S.fixedCats = [...s]; save(); renderReports(); }
+  if (b.dataset.delbill) { const i = S.bills.findIndex(x => x.id === b.dataset.delbill), [gone] = S.bills.splice(i, 1); save(); renderReports(); toast('Bill removed', 'Undo', () => { S.bills.splice(i, 0, gone); save(); renderReports(); }); }
+  if (b.dataset.paid) {
+    const bill = S.bills.find(x => x.id === b.dataset.paid), due = b.dataset.due;
+    const rec = { id: uid(), type: CATS.transfer.includes(bill.category) ? 'transfer' : 'expense', amount: bill.amount, date: due.slice(0, 7) === nowYM() ? today() : due, title: bill.name, category: bill.category, mode: '', notes: 'Bill paid', recurring: false };
+    S.tx.push(rec); save(); render(); toast(`${bill.name} marked paid`, 'Undo', () => { S.tx = S.tx.filter(t => t.id !== rec.id); save(); render(); });
+  }
+};
+$('#reportBody').addEventListener('submit', e => {
+  if (e.target.id !== 'billForm') return; e.preventDefault();
+  const name = $('#billName').value.trim(), amount = +$('#billAmt').value, day = Math.round(+$('#billDay').value);
+  if (!name || !(amount > 0) || !(day >= 1 && day <= 31)) { toast('Enter a bill name, an amount and a due day from 1 to 31'); return; }
+  S.bills.push({ id: uid(), name, amount, day, category: $('#billCat').value }); save(); renderReports();
+});
+
+migrateCats(); save();
 resetForm(); render();
 
 </script>
