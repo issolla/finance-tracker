@@ -852,16 +852,57 @@ button, input, select {
 .split-gname { font-size: 0.76rem; font-weight: 700; color: var(--ink-500); text-transform: uppercase; letter-spacing: 0.04em; }
 .split-group .split-cats { margin: 6px 0 0; }
 
+/* Manage Budget */
+#budgetCard { margin-bottom: 20px; }
+.bud-form { display: grid; grid-template-columns: 2fr 1fr auto; gap: 8px; margin-bottom: 6px; }
+.bud-form input, .bud-form select { padding: 8px 10px; border-radius: var(--radius-sm); border: 1px solid var(--ink-300); background: var(--bg-soft); font-size: 0.88rem; min-width: 0; width: 100%; }
+.bud-row { display: grid; grid-template-columns: 1.2fr 0.8fr 0.8fr 2fr auto; gap: 14px; align-items: center; padding: 10px 0; border-top: 1px solid var(--ink-200); }
+.bud-row:first-of-type { margin-top: 12px; }
+.bud-fig { display: flex; flex-direction: column; font-size: 0.9rem; }
+.bud-fig .plan-label { margin: 0; font-size: 0.72rem; }
+.bud-bar .meter { margin: 0 0 6px; }
+@media (max-width: 760px) { .bud-form { grid-template-columns: 1fr 1fr; } .bud-form select { grid-column: 1 / -1; } .bud-row { grid-template-columns: 1fr 1fr; } .bud-bar, .bud-row .tx-actions { grid-column: 1 / -1; } }
+
+/* Login and users */
+.locked .topbar, .locked main, .locked .view-banner { display: none; }
+.login-screen { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 20px; background: var(--bg-page); }
+.login-screen.hidden { display: none; }
+.login-card { width: 100%; max-width: 360px; background: var(--bg-card); border: 1px solid var(--ink-200); border-radius: var(--radius-lg); padding: 28px 24px; box-shadow: var(--shadow-md); }
+.login-card .brand-icon { background: var(--brand); color: #ffffff; margin-bottom: 12px; }
+.login-card h1 { font-size: 1.3rem; }
+.login-card .card-sub { margin: 4px 0 18px; }
+.user-label { color: #ffffff; font-weight: 600; }
+.view-banner { background: var(--amber); color: #242424; padding: 8px 20px; font-size: 0.86rem; text-align: center; }
+.view-banner .link-btn { color: #242424; text-decoration: underline; font-weight: 700; }
+.users-card { max-width: 520px; max-height: 90vh; overflow-y: auto; }
+.user-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 0; border-top: 1px solid var(--ink-200); }
+.user-form { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--ink-200); }
+.user-form h3 { font-size: 0.95rem; margin-bottom: 10px; }
+#pwdModal, #usersModal { z-index: 150; }
+
 </style>
 </head>
-<body>
+<body class="locked">
+  <div id="loginScreen" class="login-screen">
+    <form id="loginForm" class="login-card" autocomplete="on">
+      <div class="brand-icon" aria-hidden="true">₹</div>
+      <h1>Monthly Finance</h1>
+      <p class="card-sub">Sign in to continue</p>
+      <div class="field"><label for="loginUser">Username</label><input type="text" id="loginUser" autocomplete="username" autocapitalize="none" required /></div>
+      <div class="field"><label for="loginPass">Password</label><input type="password" id="loginPass" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required /></div>
+      <label class="checkbox-row"><input type="checkbox" id="showPass" /><span>Show password</span></label>
+      <div class="form-feedback err" id="loginErr" role="alert"></div>
+      <button type="submit" class="btn btn-primary btn-full">Sign in</button>
+    </form>
+  </div>
+
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">₹</div>
         <div>
           <h1>Monthly Finance</h1>
-          <p>Personal Income &amp; Expenditure Ledger</p>
+          <p>Personal Income &amp; Expenditure Ledger · build 16 Dec</p>
         </div>
       </div>
 
@@ -873,6 +914,7 @@ button, input, select {
       </div>
 
       <div class="toolbar-actions">
+        <span class="muted-label user-label" id="userLabel"></span>
         <select id="currencySelect" class="select-compact" aria-label="Currency">
           <option value="INR">₹ INR</option>
           <option value="USD">$ USD</option>
@@ -887,11 +929,15 @@ button, input, select {
         <button type="button" class="btn btn-ghost btn-sm" id="driveLoadBtn">Load from Drive</button>
         <span class="muted-label" id="driveStatus" role="status" aria-live="polite"></span>
         <button type="button" class="btn btn-primary btn-sm" id="exportCsvBtn">Export CSV</button>
+        <button type="button" class="btn btn-ghost btn-sm hidden" id="usersBtn">Users</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="pwdBtn">Password</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="logoutBtn">Logout</button>
         <button type="button" class="btn btn-ghost btn-sm" id="importCsvBtn" title="Import entries from a CSV file">Import CSV</button>
         <input type="file" id="importFile" accept=".csv,text/csv" class="visually-hidden-input" />
       </div>
     </div>
   </header>
+  <div class="view-banner hidden" id="viewBanner" role="status">Viewing and editing <b id="viewName"></b>’s data as administrator. <button type="button" class="link-btn" id="backToMine">Back to my data</button></div>
 
   <main class="container main-wrap">
     <!-- Monthly Summary KPIs -->
@@ -937,6 +983,8 @@ button, input, select {
     </section>
 
     <section class="card plan-card" id="planCard" aria-label="Monthly plan"></section>
+
+    <section class="card" id="budgetCard" aria-labelledby="budgetHeading"></section>
 
     <section class="card" id="reportsCard" aria-labelledby="reportsHeading">
       <div class="card-header">
@@ -1092,6 +1140,38 @@ button, input, select {
     </div>
   </main>
 
+  <div class="modal-backdrop" id="pwdModal" role="dialog" aria-modal="true" aria-labelledby="pwdTitle">
+    <div class="modal-card">
+      <div class="card-header"><h2 id="pwdTitle">Change password</h2><button type="button" class="icon-btn" id="closePwd" aria-label="Close">&times;</button></div>
+      <form id="pwdForm">
+        <p class="card-sub" id="pwdNote"></p>
+        <div class="field"><label for="pwdOld">Current password</label><input type="password" id="pwdOld" autocomplete="current-password" required /></div>
+        <div class="field"><label for="pwdNew">New password (at least 6 characters)</label><input type="password" id="pwdNew" autocomplete="new-password" required /></div>
+        <div class="field"><label for="pwdNew2">Repeat new password</label><input type="password" id="pwdNew2" autocomplete="new-password" required /></div>
+        <div class="form-feedback err" id="pwdErr" role="alert"></div>
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:12px;"><button type="button" class="btn btn-ghost" id="pwdCancel">Cancel</button><button type="submit" class="btn btn-primary">Save password</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="usersModal" role="dialog" aria-modal="true" aria-labelledby="usersTitle">
+    <div class="modal-card users-card">
+      <div class="card-header"><h2 id="usersTitle">Users</h2><button type="button" class="icon-btn" id="closeUsers" aria-label="Close">&times;</button></div>
+      <div id="usersList"></div>
+      <form id="userForm" class="user-form">
+        <h3>Add a user</h3>
+        <div class="form-row-2">
+          <div class="field"><label for="newUser">Username</label><input type="text" id="newUser" autocapitalize="none" autocomplete="off" required /></div>
+          <div class="field"><label for="newPass">Temporary password</label><input type="text" id="newPass" autocomplete="off" required /></div>
+        </div>
+        <div class="field"><label for="newRole">Role</label><select id="newRole"><option value="user">User (own data only)</option><option value="admin">Administrator (full access)</option></select></div>
+        <label class="checkbox-row"><input type="checkbox" id="newCanEdit" /><span>Also allow editing and deleting their own entries</span></label>
+        <div class="form-feedback err" id="userErr" role="alert"></div>
+        <button type="submit" class="btn btn-primary btn-full">Create user</button>
+      </form>
+    </div>
+  </div>
+
   <!-- Monthly Budget Modal -->
   <div class="modal-backdrop" id="budgetModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="budgetModalTitle">
     <div class="modal-card">
@@ -1100,7 +1180,7 @@ button, input, select {
         <button type="button" class="icon-btn" id="closeBudgetModal" aria-label="Close modal">&times;</button>
       </div>
       <form id="budgetForm">
-        <div class="field"><label for="planIncome">Expected monthly support from sons</label><input type="number" id="planIncome" min="0" step="any" required /></div>
+        <div class="field"><label for="planIncome">Salary</label><input type="number" id="planIncome" min="0" step="any" required /></div>
         <div class="form-row-2">
           <div class="field"><label for="planInvMin">Invest at least (%)</label><input type="number" id="planInvMin" min="0" max="100" step="any" required /></div>
           <div class="field"><label for="planInvMax">Aim for up to (%)</label><input type="number" id="planInvMax" min="0" max="100" step="any" required /></div>
@@ -1124,16 +1204,16 @@ const GROUPS = {
   'Utilities & Telecom': ['Electricity', 'Water', 'Cooking Gas', 'Internet & Broadband', 'Mobile & DTH'],
   'Groceries & Kitchen': ['Staples & Provisions', 'Fresh Produce & Dairy', 'Household Consumables', 'Drinking Water'],
   'Domestic Help & Services': ['Maid / Housekeeping', 'Cook & Nanny', 'Driver / Car Wash', 'Laundry & Ironing'],
-  'Transport & Vehicle': ['Fuel', 'Public Transit & Cabs', 'Vehicle Maintenance & Insurance'],
+  'Transport & Vehicle': ['Fuel', 'Fuel Car', 'Fuel Scooter', 'Public Transit & Cabs', 'Vehicle Maintenance & Insurance'],
   'Health & Medical': ['Doctor Consultations & Diagnostics', 'Medicines & Pharmacy', 'Health Insurance'],
   'Family, Kids & Personal Care': ['Education & Childcare', 'Personal Care & Grooming', 'Clothing & Footwear', 'Eldercare / Parent Support'],
   'Lifestyle, Dining & Subscriptions': ['Dining Out & Food Delivery', 'Entertainment & OTT', 'Gifts, Festivals & Donations', 'Travel & Vacations'],
-  'Financial Commitments': ['Term Life Insurance', 'Other Loan EMIs'],
-  'Other': ['Miscellaneous']
+  'Financial Commitments': ['Term Life Insurance', 'Other Loan EMIs', 'Interest & Finance Charges'],
+  'Other': ['Miscellaneous', 'Penalties & Unexpected Costs']
 };
 const CATS = {
   expense: Object.values(GROUPS).flat(),
-  income: ['Support from sons', 'Salary', 'Pension', 'Interest', 'Other'],
+  income: ['Salary', 'Support from sons', 'Pension', 'Interest', 'Other'],
   invest: ['Mutual Fund / SIP', 'Stocks', 'FD / RD', 'Gold', 'PPF / NPS', 'Other'],
   transfer: ['Credit Card Bill Settlement', 'Other Transfer']
 };
@@ -1141,21 +1221,24 @@ const groupOf = c => Object.keys(GROUPS).find(g => GROUPS[g].includes(c)) || 'Ot
 const catOptions = (type, sel) => (type === 'expense' ? Object.entries(GROUPS).map(([g, l]) => `<optgroup label="${esc(g)}">${l.map(c => `<option ${c === sel ? 'selected' : ''}>${esc(c)}</option>`).join('')}</optgroup>`).join('') : CATS[type].map(c => `<option ${c === sel ? 'selected' : ''}>${esc(c)}</option>`).join(''));
 const COL = ['#4f7cc4', '#fc9a32', '#68ae5c', '#8b6fd6', '#2bb0c9', '#e0607a', '#9aa0a8', '#c9a227'];
 const SYM = { INR: '₹', USD: '$', EUR: '€' };
-const KEY = 'finance-tracker-v2';
+const BASE = 'finance-tracker-v2';
+let KEY = null;
+const G = { get id() { return localStorage.getItem(BASE + ':gcid') || ''; }, set id(v) { localStorage.setItem(BASE + ':gcid', v); } };
 
 let S = { tx: [], budget: 30000, cur: 'INR', dark: matchMedia('(prefers-color-scheme: dark)').matches };
-try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
 const localISO = d => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 const today = () => localISO(new Date());
 const nowYM = () => today().slice(0, 7);
-function normalize() { S.plan = Object.assign({ start: '2027-01', income: 0, invMin: 20, invMax: 30, misc: 2000 }, S.plan); S.goals = S.goals || []; S.bills = S.bills || []; }
+function normalize() { S.plan = Object.assign({ start: '2026-12', income: 0, invMin: 20, invMax: 30, misc: 2000 }, S.plan);
+  if (!S.startV) { if (S.plan.start > '2026-12') S.plan.start = '2026-12'; S.startV = 2; }
+  S.goals = S.goals || []; S.bills = S.bills || []; S.budgets = S.budgets || {}; if (S.clientId) { if (!G.id) G.id = S.clientId; delete S.clientId; } }
 normalize();
 const MODES = ['Gpay SBI KM', 'Phonepe SBI SL', 'ICICI Bank', 'Credit Card'];
 const guessMode = s => /credit card/.test(s) ? 'Credit Card' : /icici/.test(s) ? 'ICICI Bank' : /phonepe|phone pe/.test(s) ? 'Phonepe SBI SL' : /gpay|google pay/.test(s) ? 'Gpay SBI KM' : '';
 const CLS = { income: 'text-income', expense: 'text-expense', invest: 'text-invest', transfer: 'text-transfer' }, SGN = { income: '+', expense: '−', invest: '→ ', transfer: '⇄ ' };
 const T = { ym: nowYM() < S.plan.start ? S.plan.start : nowYM(), type: 'expense', filter: 'all', cat: 'all', q: '', sort: 'dateDesc', edit: null };
 
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const save = () => { if (!KEY) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = n => new Intl.NumberFormat(S.cur === 'INR' ? 'en-IN' : 'en-US', { style: 'currency', currency: S.cur, maximumFractionDigits: n % 1 ? 2 : 0 }).format(n);
 const sum = a => a.reduce((t, x) => t + x.amount, 0);
@@ -1205,7 +1288,7 @@ function render() {
   bar.style.background = pct > 100 ? 'var(--expense)' : pct > 80 ? 'var(--amber)' : 'var(--brand)';
   $('#kpiBudgetSub').innerHTML = P.spendable > 0
     ? (pct > 100 ? chip('bad', 'Over budget') : pct > 80 ? chip('warn', 'Near limit') : chip('ok', 'On track')) + ' ' + (pct > 100 ? `<span class="text-expense">Over by ${fmt(E - P.spendable)}</span>` : `${Math.round(pct)}% of ${fmt(P.spendable)} spendable · ${fmt(P.spendable - E)} left`) + delta(E, pE, true)
-    : 'Set your monthly support in Plan';
+    : 'Set your monthly salary in Plan';
 
   $('#kpiBalance').textContent = fmt(B);
   $('#kpiBalance').className = 'kpi-value ' + (B < 0 ? 'text-expense' : B > 0 ? 'text-income' : '');
@@ -1245,7 +1328,7 @@ function render() {
     ? `At this pace you'll spend about ${fmt(E / now.getDate() * dim)} by month-end`
     : 'Cashflow overview ending in the selected month';
 
-  renderPlan(P); renderGoals(); renderReports();
+  renderPlan(P); renderGoals(); renderReports(); renderBudget();
   // ledger
   const all = [...new Set([...CATS.expense, ...CATS.income, ...CATS.invest])];
   $('#categoryFilterSelect').innerHTML = '<option value="all">All Categories</option>' + catOptions('expense') + ['income', 'invest', 'transfer'].map(t => `<optgroup label="${{ income: 'Income', invest: 'Investments', transfer: 'Transfers' }[t]}">${catOptions(t)}</optgroup>`).join(''); $('#categoryFilterSelect').value = T.cat;
@@ -1255,7 +1338,7 @@ function render() {
   const sorters = { dateDesc: (a, b) => b.date.localeCompare(a.date), dateAsc: (a, b) => a.date.localeCompare(b.date), amtDesc: (a, b) => b.amount - a.amount };
   list.sort(sorters[T.sort]);
   $('#ledgerSubtitle').textContent = `${list.length} of ${tx.length} entries · ${mLabel(T.ym)}`;
-  $('#ledgerList').innerHTML = list.length ? list.map(t => `<div class="tx-item"><div class="tx-main"><div class="tx-title">${esc(t.title)}${t.recurring ? ' <span class="tx-badge">Recurring</span>' : ''}</div><div class="tx-meta">${t.date.slice(8)} ${mLabel(T.ym).split(' ')[0]} · ${esc(t.category)}${t.mode ? ' · ' + esc(t.mode) : ''}${t.notes ? ' · ' + esc(t.notes) : ''}</div></div><div class="tx-amount ${CLS[t.type]}">${SGN[t.type]}${fmt(t.amount)}</div><div class="tx-actions"><button class="tx-action-btn" data-edit="${t.id}" aria-label="Edit ${esc(t.title)}">✎</button><button class="tx-action-btn del" data-del="${t.id}" aria-label="Delete ${esc(t.title)}">✕</button></div></div>`).join('')
+  $('#ledgerList').innerHTML = list.length ? list.map(t => `<div class="tx-item"><div class="tx-main"><div class="tx-title">${esc(t.title)}${t.recurring ? ' <span class="tx-badge">Recurring</span>' : ''}</div><div class="tx-meta">${t.date.slice(8)} ${mLabel(T.ym).split(' ')[0]} · ${esc(t.category)}${t.mode ? ' · ' + esc(t.mode) : ''}${t.notes ? ' · ' + esc(t.notes) : ''}</div></div><div class="tx-amount ${CLS[t.type]}">${SGN[t.type]}${fmt(t.amount)}</div>${canModify() ? `<div class="tx-actions"><button class="tx-action-btn" data-edit="${t.id}" aria-label="Edit ${esc(t.title)}">✎</button><button class="tx-action-btn del" data-del="${t.id}" aria-label="Delete ${esc(t.title)}">✕</button></div>` : '<div></div>'}</div>`).join('')
     : `<div class="empty-state">${tx.length ? 'No entries match these filters.' : 'Nothing logged for ' + mLabel(T.ym) + '. Add your first entry on the left.'}</div>`;
 }
 
@@ -1288,7 +1371,7 @@ $$('.type-btn').forEach(b => b.onclick = () => setType(b.dataset.type));
 $('#cancelEditBtn').onclick = resetForm;
 
 $('#ledgerList').onclick = e => {
-  const btn = e.target.closest('button'); if (!btn) return;
+  const btn = e.target.closest('button'); if (!btn || !canModify()) return;
   if (btn.dataset.edit) {
     const t = S.tx.find(x => x.id === btn.dataset.edit); T.edit = t.id; T.type = t.type; setType(t.type); fillCats(t.category);
     $('#txAmount').value = t.amount; $('#txDate').value = t.date; $('#txTitle').value = t.title; $('#txMode').value = t.mode || ''; $('#txRecurring').checked = !!t.recurring;
@@ -1342,7 +1425,7 @@ $('#exportCsvBtn').onclick = () => {
   const rows = inM(T.ym).sort((a, b) => a.date.localeCompare(b.date)).map(t => [t.date, t.type, t.title, t.category, t.amount, t.mode, t.notes, t.recurring ? 'yes' : 'no'].map(q).join(','));
   download(`finance-${T.ym}.csv`, ['Date,Type,Description,Category,Amount,Payment Mode,Note,Recurring', ...rows].join('\n'), 'text/csv');
 };
-$('#backupBtn').onclick = () => download(`finance-backup-${today()}.json`, JSON.stringify(S, null, 2), 'application/json');
+$('#backupBtn').onclick = () => download(`finance-backup-${DATA_USER}-${today()}.json`, JSON.stringify(S, null, 2), 'application/json');
 $('#restoreBtn').onclick = () => $('#restoreFile').click();
 $('#restoreFile').onchange = async e => {
   try {
@@ -1354,7 +1437,7 @@ $('#restoreFile').onchange = async e => {
 };
 
 addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeB();
+  if (e.key === 'Escape') { closeB(); ['#usersModal'].forEach(s => $(s).classList.remove('open')); if (!CUR || !CUR.mustChange) $('#pwdModal').classList.remove('open'); }
   if (e.key === 'n' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $('#txAmount').focus(); }
 });
 
@@ -1375,7 +1458,7 @@ function renderPlan(P) {
   const pc = S.plan, el = $('#planCard');
   if (T.ym < pc.start) { el.innerHTML = `<div class="plan-empty"><div><h2>History view</h2><p class="card-sub">Your plan starts in ${mLabel(pc.start)}. Earlier months show your entries only, with no investing or spending targets.</p></div></div>`; return; }
   if (!P.base) {
-    el.innerHTML = `<div class="plan-empty"><div><h2>Plan your month from ${mLabel(pc.start)}</h2><p class="card-sub">Enter the monthly amount your sons send. The app then works out what you can invest, keep for miscellaneous costs and safely spend each day.</p></div><button type="button" class="btn btn-primary" data-plan>Set up plan</button></div>`;
+    el.innerHTML = `<div class="plan-empty"><div><h2>Plan your month from ${mLabel(pc.start)}</h2><p class="card-sub">Enter your monthly salary. The app then works out what you can invest, keep for miscellaneous costs and safely spend each day.</p></div><button type="button" class="btn btn-primary" data-plan>Set up plan</button></div>`;
     return;
   }
   const minA = P.base * pc.invMin / 100, maxA = P.base * pc.invMax / 100, need = Math.max(0, minA - P.inv), left = P.spendable - P.exp;
@@ -1385,7 +1468,7 @@ function renderPlan(P) {
   const stInv = P.inv >= minA ? chip('ok', 'Goal met') : T.ym < nowYM() ? chip('bad', 'Below goal') : chip('warn', 'Needs ' + fmt(need));
   const stMisc = miscLeft < 0 ? chip('bad', 'Over reserve') : P.miscSpent > pc.misc * 0.8 ? chip('warn', 'Nearly used') : chip('ok', 'Within reserve');
   const msg = (P.inv >= minA ? `Investment goal met: ${P.invPct.toFixed(0)}% of income invested.` : `Invest ${fmt(need)} more to reach ${pc.invMin}%.`) + (left < 0 ? ` Spending is ${fmt(-left)} over what leaves room for that.` : '');
-  el.innerHTML = `<div class="card-header"><div><h2>Monthly plan</h2><p class="card-sub">Based on ${fmt(P.base)} ${P.inc >= pc.income ? 'income logged' : 'expected support'} for ${mLabel(T.ym)}</p></div><button type="button" class="btn btn-ghost btn-sm" data-plan>Edit plan</button></div>
+  el.innerHTML = `<div class="card-header"><div><h2>Monthly plan</h2><p class="card-sub">Based on ${fmt(P.base)} ${P.inc >= pc.income ? 'income logged' : 'expected salary'} for ${mLabel(T.ym)}</p></div><button type="button" class="btn btn-ghost btn-sm" data-plan>Edit plan</button></div>
   <div class="plan-grid">
     <div><div class="plan-label">${daily === null ? 'Left this month' : 'Safe to spend per day'}</div><div class="plan-big ${left < 0 ? 'text-expense' : ''}">${fmt(Math.max(0, daily === null ? left : daily))}</div><div class="chip-row">${stSpend}</div><div class="kpi-sub">${left < 0 ? 'Over by ' + fmt(-left) : fmt(left) + ' of ' + fmt(P.spendable) + ' left' + (daily === null ? '' : ' · ' + P.daysLeft + ' days to go')}</div></div>
     <div><div class="plan-label">Invested (${pc.invMin}–${pc.invMax}% goal)</div><div class="plan-big">${fmt(P.inv)}</div>${meter(P.invPct, scale, 'var(--invest)', [pc.invMin, pc.invMax])}<div class="chip-row">${stInv}</div><div class="kpi-sub">Target ${fmt(minA)}–${fmt(maxA)} · ${P.invPct.toFixed(0)}% so far</div></div>
@@ -1420,22 +1503,23 @@ $('#goalList').onclick = e => {
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 const MAP = {
   expense: [
-    ['Rent / Home Loan EMI', /rent|home loan|housing loan/], ['Society / Apartment Maintenance', /maintenance|apartment|society|rwa|association/],
+    ['Interest & Finance Charges', /interest|finance charge|processing fee/], ['Penalties & Unexpected Costs', /penalty|\bfine\b|challan|theft|accident|late fee|unexpected/],
+    ['Rent / Home Loan EMI', /\brent\b|home loan|housing loan/], ['Society / Apartment Maintenance', /maintenance|apartment|society|\brwa\b|association/],
     ['Property Tax & Municipal Fees', /property tax|bbmp|municipal|house tax/], ['Home Repairs & Maintenance', /repair|plumb|electrician|paint|pest|carpent/],
-    ['Electricity', /electric|bescom|power bill/], ['Drinking Water', /ro|20 ?l|water can|can water|drinking water/], ['Water', /water|bwssb|tanker/],
-    ['Cooking Gas', /gas|lpg|cylinder|png/], ['Internet & Broadband', /internet|wi-?fi|broadband|fib(er|re)/], ['Mobile & DTH', /mobile|recharge|postpaid|prepaid|dth|tata ?play|airtel|jio/],
-    ['Fuel', /petrol|diesel|cng|fuel|ev charg/], ['Vehicle Maintenance & Insurance', /(car|bike|motor|vehicle) insurance|windshield|puc|fastag|toll|tyre|garage|car servic/],
-    ['Public Transit & Cabs', /uber|ola|cab|auto|metro|bus|train|rapido|taxi/],
-    ['Health Insurance', /health insurance|mediclaim|family floater/], ['Medicines & Pharmacy', /medicine|pharmacy|tablet|medplus/], ['Doctor Consultations & Diagnostics', /doctor|clinic|hospital|dental|lab|diagnos|test|tmt|ecg|scan|consult/],
-    ['Maid / Housekeeping', /maid|housekeep|house ?help/], ['Cook & Nanny', /cook|nanny|babysit/], ['Driver / Car Wash', /driver|car wash|car cleaning/], ['Laundry & Ironing', /laundry|ironing|dry ?clean|press/],
-    ['Fresh Produce & Dairy', /milk|vegetable|fruit|egg|meat|fish|chicken|dairy|curd/], ['Household Consumables', /detergent|cleaning|tissue|toiletr|soap|household/], ['Staples & Provisions', /grocer|provision|rice|atta|dal|spice|supermarket|dmart|bigbasket/],
-    ['Education & Childcare', /school|college|tuition|fees?|books|education/], ['Personal Care & Grooming', /salon|haircut|cosmetic|skincare|grooming|parlour/], ['Clothing & Footwear', /cloth|shirt|dress|shoe|footwear|apparel|shopping|amazon|flipkart/], ['Eldercare / Parent Support', /parent|mother|father|eldercare/],
-    ['Dining Out & Food Delivery', /swiggy|zomato|restaurant|cafe|dining|lunch|dinner|breakfast|pizza|biryani|tea|coffee/], ['Entertainment & OTT', /movie|netflix|prime|spotify|hotstar|gym|club|ott|outing/],
-    ['Gifts, Festivals & Donations', /gift|festival|wedding|temple|donation|charity|puja/], ['Travel & Vacations', /flight|hotel|vacation|trip|travel|resort|irctc/],
-    ['Term Life Insurance', /term (life )?insurance|life insurance|lic/], ['Other Loan EMIs', /emi|loan|installment/]
+    ['Electricity', /electric|bescom|power bill/], ['Drinking Water', /\bro\b|20 ?l\b|water can|can water|drinking water/], ['Water', /water|bwssb|tanker/],
+    ['Cooking Gas', /\bgas\b|lpg|cylinder|\bpng\b/], ['Internet & Broadband', /internet|wi-?fi|broadband|fib(er|re)/], ['Mobile & DTH', /mobile|recharge|postpaid|prepaid|\bdth\b|tata ?play|airtel|\bjio\b/],
+    ['Fuel Scooter', /scooter|activa|two.?wheeler|bike (petrol|fuel)/], ['Fuel Car', /car (petrol|diesel|fuel|cng)|(petrol|diesel|fuel|cng) (for )?(the )?car/], ['Fuel', /petrol|diesel|\bcng\b|fuel|ev charg/], ['Vehicle Maintenance & Insurance', /(car|bike|motor|vehicle) insurance|windshield|\bpuc\b|fastag|\btoll\b|tyre|garage|car servic/],
+    ['Public Transit & Cabs', /uber|\bola\b|\bcab\b|\bauto\b|metro|\bbus\b|train|rapido|taxi/],
+    ['Health Insurance', /health insurance|mediclaim|family floater/], ['Medicines & Pharmacy', /medicine|pharmacy|tablet|medplus/], ['Doctor Consultations & Diagnostics', /doctor|clinic|hospital|dental|\blab\b|diagnos|\btest\b|tmt|ecg|\bscan\b|consult/],
+    ['Maid / Housekeeping', /\bmaid\b|housekeep|house ?help/], ['Cook & Nanny', /\bcook\b|nanny|babysit/], ['Driver / Car Wash', /driver|car wash|car cleaning/], ['Laundry & Ironing', /laundry|ironing|dry ?clean|\bpress\b/],
+    ['Fresh Produce & Dairy', /milk|vegetable|fruit|\begg|meat|fish|chicken|dairy|curd/], ['Household Consumables', /detergent|cleaning|tissue|toiletr|soap|household/], ['Staples & Provisions', /grocer|provision|\brice\b|\batta\b|\bdal\b|spice|supermarket|dmart|bigbasket/],
+    ['Education & Childcare', /school|college|tuition|\bfees?\b|books|education/], ['Personal Care & Grooming', /salon|haircut|cosmetic|skincare|grooming|parlour/], ['Clothing & Footwear', /cloth|shirt|dress|shoe|footwear|apparel|shopping|amazon|flipkart/], ['Eldercare / Parent Support', /parent|mother|father|eldercare/],
+    ['Dining Out & Food Delivery', /swiggy|zomato|restaurant|cafe|dining|lunch|dinner|breakfast|pizza|biryani|tea|coffee/], ['Entertainment & OTT', /movie|netflix|prime|spotify|hotstar|\bgym\b|\bclub\b|\bott\b|outing/],
+    ['Gifts, Festivals & Donations', /gift|festival|wedding|temple|donation|charity|puja/], ['Travel & Vacations', /flight|hotel|vacation|\btrip\b|travel|resort|irctc/],
+    ['Term Life Insurance', /term (life )?insurance|life insurance|\blic\b/], ['Other Loan EMIs', /\bemi\b|loan|installment/]
   ],
-  income: [['Support from sons', /son|support|allowance/], ['Salary', /salary/], ['Pension', /pension/], ['Interest', /interest|dividend/]],
-  invest: [['Mutual Fund / SIP', /sip|mutual/], ['Stocks', /stock|share/], ['FD / RD', /fd|rd|deposit/], ['Gold', /gold/], ['PPF / NPS', /ppf|nps/]],
+  income: [['Support from sons', /\bson|support|allowance/], ['Salary', /salary/], ['Pension', /pension/], ['Interest', /interest|dividend/]],
+  invest: [['Mutual Fund / SIP', /sip|mutual/], ['Stocks', /stock|share/], ['FD / RD', /\bfd\b|\brd\b|deposit/], ['Gold', /gold/], ['PPF / NPS', /ppf|nps/]],
   transfer: [['Credit Card Bill Settlement', /credit card|card bill|card payment|settle/]]
 };
 const DEFCAT = { expense: 'Miscellaneous', transfer: 'Other Transfer' };
@@ -1448,6 +1532,7 @@ function migrateCats() {
   });
   S.bills.forEach(b => { if (!CATS.expense.includes(b.category) && !CATS.transfer.includes(b.category)) b.category = ([...MAP.transfer, ...MAP.expense].find(([, re]) => re.test(b.name.toLowerCase())) || ['Miscellaneous'])[0]; });
   if (S.fixedCats && S.fixedCats.some(c => !CATS.expense.includes(c))) delete S.fixedCats;
+  if (S.fixedCats && S.fixedCats.includes('Fuel')) ['Fuel Car', 'Fuel Scooter'].forEach(c => { if (!S.fixedCats.includes(c)) S.fixedCats.push(c); });
 }
 function parseSpeech(txt) {
   const s = txt.toLowerCase(), m = s.match(/(\d[\d,]*(?:\.\d+)?)\s*(k\b|thousand|lakhs?)?/); if (!m) return null;
@@ -1475,38 +1560,38 @@ $('#micBtn').onclick = () => {
 if (!SR) $('#micBtn').title = 'Not supported in this browser';
 
 // ---------- Google Drive ----------
-const DRIVE_FILE = 'finance-tracker-backup.json', LAST = KEY + '-last-drive';
+const driveName = () => DATA_USER === 'admin' ? 'finance-tracker-backup.json' : `finance-tracker-backup-${DATA_USER}.json`, lastKey = () => KEY + '-last-drive';
 const dstat = m => { $('#driveStatus').textContent = m; };
 let dTok = null;
 function driveAuth() {
   return new Promise((res, rej) => {
     if (dTok && Date.now() < dTok.exp) return res(dTok.t);
     if (!(window.google && google.accounts)) return rej(new Error('Google sign-in did not load. Check your internet connection.'));
-    if (!S.clientId) {
+    if (!G.id) {
       const id = prompt('One-time setup: paste your Google OAuth Client ID (Web application) to enable Drive:');
-      if (!id) return rej(new Error('Drive setup cancelled')); S.clientId = id.trim(); save();
+      if (!id) return rej(new Error('Drive setup cancelled')); G.id = id.trim(); save();
     }
     google.accounts.oauth2.initTokenClient({
-      client_id: S.clientId, scope: 'https://www.googleapis.com/auth/drive.file',
-      callback: r => { if (r.error) { if (r.error === 'invalid_client') { S.clientId = ''; save(); } return rej(new Error('Google sign-in failed: ' + r.error)); } dTok = { t: r.access_token, exp: Date.now() + (r.expires_in - 60) * 1000 }; res(dTok.t); },
+      client_id: G.id, scope: 'https://www.googleapis.com/auth/drive.file',
+      callback: r => { if (r.error) { if (r.error === 'invalid_client') { G.id = ''; save(); } return rej(new Error('Google sign-in failed: ' + r.error)); } dTok = { t: r.access_token, exp: Date.now() + (r.expires_in - 60) * 1000 }; res(dTok.t); },
       error_callback: e => rej(new Error('Sign-in closed (' + (e.type || 'error') + ')'))
     }).requestAccessToken();
   });
 }
 async function driveFind(t) {
-  const r = await fetch(`https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(`name='${DRIVE_FILE}' and trashed=false`)}&fields=files(id,modifiedTime)`, { headers: { Authorization: 'Bearer ' + t } });
+  const r = await fetch(`https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(`name='${driveName()}' and trashed=false`)}&fields=files(id,modifiedTime)`, { headers: { Authorization: 'Bearer ' + t } });
   if (!r.ok) throw new Error('Drive search failed (' + r.status + ')');
   return (await r.json()).files[0] || null;
 }
 async function driveSave() {
   try {
-    dstat('Saving…'); const t = await driveAuth(), f = await driveFind(t), { clientId, ...data } = S, last = localStorage.getItem(LAST);
+    dstat('Saving…'); const t = await driveAuth(), f = await driveFind(t), { clientId, ...data } = S, last = localStorage.getItem(lastKey());
     if (f && last && new Date(f.modifiedTime) > new Date(last) && !confirm('The copy in Drive is newer (maybe saved from another device). Overwrite it?')) { dstat('Save cancelled'); return; }
     const body = JSON.stringify({ ...data, savedAt: new Date().toISOString() }, null, 2); let r;
     if (f) r = await fetch(`https://www.googleapis.com/upload/drive/v3/files/${f.id}?uploadType=media`, { method: 'PATCH', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }, body });
-    else { const b = 'fb' + Date.now(); r = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart', { method: 'POST', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'multipart/related; boundary=' + b }, body: `--${b}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify({ name: DRIVE_FILE })}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${body}\r\n--${b}--` }); }
+    else { const b = 'fb' + Date.now(); r = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart', { method: 'POST', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'multipart/related; boundary=' + b }, body: `--${b}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify({ name: driveName() })}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${body}\r\n--${b}--` }); }
     if (!r.ok) { if (r.status === 401) dTok = null; throw new Error('Upload failed (' + r.status + ')'); }
-    localStorage.setItem(LAST, new Date().toISOString()); dstat('Saved to Drive ✓ ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+    localStorage.setItem(lastKey(), new Date().toISOString()); dstat('Saved to Drive ✓ ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
   } catch (e) { dstat(''); toast(e.message); }
 }
 async function driveLoad() {
@@ -1517,7 +1602,7 @@ async function driveLoad() {
     const r = await fetch(`https://www.googleapis.com/drive/v3/files/${f.id}?alt=media`, { headers: { Authorization: 'Bearer ' + t } });
     if (!r.ok) throw new Error('Download failed (' + r.status + ')');
     const d = await r.json(); if (!Array.isArray(d.tx)) throw new Error('That Drive file is not a valid backup');
-    const before = JSON.stringify(S); S = { ...S, ...d, clientId: S.clientId }; normalize(); migrateCats(); save(); localStorage.setItem(LAST, new Date().toISOString()); render();
+    const before = JSON.stringify(S); S = { ...S, ...d }; normalize(); migrateCats(); save(); localStorage.setItem(lastKey(), new Date().toISOString()); render();
     dstat('Loaded from Drive ✓'); toast(`Loaded ${d.tx.length} entries`, 'Undo', () => { S = JSON.parse(before); save(); render(); });
   } catch (e) { dstat(''); toast(e.message); }
 }
@@ -1679,8 +1764,178 @@ $('#reportBody').addEventListener('submit', e => {
   S.bills.push({ id: uid(), name, amount, day, category: $('#billCat').value }); save(); renderReports();
 });
 
-migrateCats(); save();
-resetForm(); render();
+// ---------- Manage Budget ----------
+const BUDGET_CATS = ['Travel', 'Health', 'Investment / Insurance', 'General', 'Transfers', 'Salary', 'Personal insights', 'Liability', 'Lifestyle', 'Shopping', 'Negative events', 'Tax', 'Interest', 'Home charges', 'Utility', 'Rent'];
+const BMAP = {
+  Travel: ['Fuel', 'Fuel Car', 'Fuel Scooter', 'Public Transit & Cabs', 'Travel & Vacations'], Health: ['Doctor Consultations & Diagnostics', 'Medicines & Pharmacy'],
+  'Investment / Insurance': ['Health Insurance', 'Term Life Insurance', 'Vehicle Maintenance & Insurance'], Rent: ['Rent / Home Loan EMI'],
+  'Home charges': ['Society / Apartment Maintenance', 'Home Repairs & Maintenance'], Utility: [...GROUPS['Utilities & Telecom'], 'Drinking Water'],
+  Tax: ['Property Tax & Municipal Fees'], Liability: ['Other Loan EMIs'], Interest: ['Interest & Finance Charges'], 'Negative events': ['Penalties & Unexpected Costs'],
+  Lifestyle: ['Dining Out & Food Delivery', 'Entertainment & OTT', 'Personal Care & Grooming', 'Gifts, Festivals & Donations'], Shopping: ['Clothing & Footwear']
+};
+const budgetCat = t => t.type === 'income' ? 'Salary' : t.type === 'invest' ? 'Investment / Insurance' : t.type === 'transfer' ? 'Transfers' : (Object.keys(BMAP).find(k => BMAP[k].includes(t.category)) || 'General');
+const bActuals = ym => { const o = {}; inM(ym).forEach(t => { const k = budgetCat(t); o[k] = (o[k] || 0) + t.amount; }); return o; };
+function bAverages() {
+  const ms = [1, 2, 3].map(i => shift(T.ym, -i)).filter(m => inM(m).length), o = {};
+  ms.forEach(m => Object.entries(bActuals(m)).forEach(([k, v]) => o[k] = (o[k] || 0) + v));
+  Object.keys(o).forEach(k => o[k] /= ms.length);
+  return { avg: o, n: ms.length };
+}
+function renderBudget() {
+  const A = bActuals(T.ym), { avg, n } = bAverages(), B = S.budgets, keys = BUDGET_CATS.filter(k => B[k] > 0), sel = T.bsel || BUDGET_CATS[0];
+  const hint = k => k === 'Personal insights' ? 'Nothing is tracked in this category automatically, so spending stays at 0.' : n && avg[k] ? `Average of your last ${n} month${n > 1 ? 's' : ''}: ${fmt(Math.round(avg[k]))}` : 'No past data for this category yet.';
+  const sk = keys.filter(k => k !== 'Salary' && k !== 'Transfers'), totB = sum(sk.map(k => ({ amount: B[k] }))), totA = sum(sk.map(k => ({ amount: A[k] || 0 }))), spendable = planFor(T.ym).spendable;
+  const rows = keys.map(k => {
+    const b = B[k], a = A[k] || 0, pct = a / b * 100, inc = k === 'Salary';
+    const st = inc ? (a >= b ? chip('ok', 'Received') : chip('warn', fmt(b - a) + ' to come')) : a > b ? chip('bad', 'Over by ' + fmt(a - b)) : pct > 80 ? chip('warn', 'Near limit') : chip('ok', 'On track');
+    const col = !inc && a > b ? 'var(--expense)' : !inc && pct > 80 ? 'var(--amber)' : 'var(--income)';
+    return `<div class="bud-row"><div><b>${esc(k)}</b><div class="tx-meta">Avg ${avg[k] ? fmt(Math.round(avg[k])) : '–'}</div></div><div class="bud-fig"><span class="plan-label">Budget</span><b>${fmt(b)}</b></div><div class="bud-fig"><span class="plan-label">${inc ? 'Received' : 'Spent'}</span><b>${fmt(a)}</b></div><div class="bud-bar">${meter(a, Math.max(b, a, 1), col)}${st}</div><div class="tx-actions"><button type="button" class="tx-action-btn" data-bedit="${esc(k)}" aria-label="Edit budget for ${esc(k)}">✎</button><button type="button" class="tx-action-btn del" data-bdel="${esc(k)}" aria-label="Remove budget for ${esc(k)}">✕</button></div></div>`;
+  }).join('');
+  $('#budgetCard').innerHTML = `<div class="card-header"><div><h2 id="budgetHeading">Manage Budget</h2><p class="card-sub">Set a monthly budget per category. Spending is compared with it for ${mLabel(T.ym)}.</p></div><button type="button" class="btn btn-ghost btn-sm" data-bsugg>Suggest from past expenses</button></div>
+  <form id="budSetForm" class="bud-form"><select id="budSel" aria-label="Budget category">${BUDGET_CATS.map(k => `<option ${k === sel ? 'selected' : ''}>${esc(k)}</option>`).join('')}</select><input type="number" id="budAmt" min="0" step="any" placeholder="Monthly budget" aria-label="Monthly budget" value="${T.bamt ?? ''}" /><button type="submit" class="btn btn-primary btn-sm">Set budget</button></form>
+  <p class="card-sub" id="budHint">${hint(sel)}</p>
+  ${rows || '<div class="empty-state">No budgets yet. Pick a category above, or use "Suggest from past expenses" to fill them from your earlier months.</div>'}
+  ${sk.length ? `<div class="plan-msg">${totA > totB ? chip('bad', 'Over budget') : chip('ok', 'Within budget')} Budgeted spending ${fmt(totB)} · spent ${fmt(totA)} · ${totA > totB ? 'over by ' + fmt(totA - totB) : fmt(totB - totA) + ' left'}.${spendable > 0 && totB > spendable ? ` ${chip('warn', 'Above your plan')} Your plan leaves ${fmt(spendable)} to spend after the investing goal.` : ''}</div>` : ''}`;
+  T.bamt = undefined;
+}
+$('#budgetCard').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.bedit) { T.bsel = b.dataset.bedit; T.bamt = S.budgets[T.bsel]; renderBudget(); $('#budAmt').focus(); }
+  if (b.dataset.bdel) { const k = b.dataset.bdel, old = S.budgets[k]; delete S.budgets[k]; save(); renderBudget(); toast(`Budget for ${k} removed`, 'Undo', () => { S.budgets[k] = old; save(); renderBudget(); }); }
+  if ('bsugg' in b.dataset) {
+    const { avg, n } = bAverages(); if (!n) { toast('Add or import at least one earlier month to base suggestions on'); return; }
+    const before = JSON.stringify(S.budgets); BUDGET_CATS.forEach(k => { if (avg[k] > 0) S.budgets[k] = Math.ceil(avg[k] / 100) * 100; });
+    save(); renderBudget(); toast(`Budgets suggested from your last ${n} month${n > 1 ? 's' : ''}`, 'Undo', () => { S.budgets = JSON.parse(before); save(); renderBudget(); });
+  }
+};
+$('#budgetCard').addEventListener('change', e => {
+  if (e.target.id !== 'budSel') return; T.bsel = e.target.value;
+  const { avg, n } = bAverages(), k = T.bsel;
+  $('#budHint').textContent = k === 'Personal insights' ? 'Nothing is tracked in this category automatically, so spending stays at 0.' : n && avg[k] ? `Average of your last ${n} month${n > 1 ? 's' : ''}: ${fmt(Math.round(avg[k]))}` : 'No past data for this category yet.';
+});
+$('#budgetCard').addEventListener('submit', e => {
+  if (e.target.id !== 'budSetForm') return; e.preventDefault();
+  const k = $('#budSel').value, v = +$('#budAmt').value;
+  if (!(v >= 0) || $('#budAmt').value === '') { toast('Enter a monthly budget amount'); return; }
+  v > 0 ? S.budgets[k] = v : delete S.budgets[k]; T.bsel = k; save(); renderBudget();
+});
+
+// ---------- Users & login ----------
+// Note: this is a convenience gate in the browser, not server-side security. See the notes shown to the administrator.
+const USERS_KEY = BASE + ':users', SESSION = BASE + ':session';
+let CUR = null, DATA_USER = null;
+const canModify = () => !CUR || CUR.role === 'admin' || !!CUR.canEdit;
+const getUsers = () => { try { return JSON.parse(localStorage.getItem(USERS_KEY) || '[]'); } catch (e) { return []; } };
+const putUsers = u => localStorage.setItem(USERS_KEY, JSON.stringify(u));
+const enc = new TextEncoder();
+const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b)));
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const newSalt = () => b64(crypto.getRandomValues(new Uint8Array(16)));
+async function hashPw(pw, salt) {
+  const key = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveBits']);
+  return b64(await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: unb64(salt), iterations: 150000, hash: 'SHA-256' }, key, 256));
+}
+async function ensureAdmin() {
+  if (getUsers().length) return;
+  const salt = newSalt(); putUsers([{ name: 'admin', role: 'admin', salt, hash: await hashPw('abc@123', salt), mustChange: true }]);
+}
+function loadUserData(name) {
+  KEY = BASE + ':u:' + name;
+  let raw = localStorage.getItem(KEY);
+  if (!raw && name === 'admin') raw = localStorage.getItem(BASE); // data saved before logins existed
+  S = { tx: [], cur: 'INR', dark: matchMedia('(prefers-color-scheme: dark)').matches };
+  try { Object.assign(S, JSON.parse(raw || '{}')); } catch (e) {}
+  normalize(); migrateCats(); save();
+}
+function applyRole() {
+  const admin = CUR.role === 'admin', other = DATA_USER !== CUR.name;
+  $('#userLabel').textContent = `👤 ${CUR.name} (${admin ? 'Administrator' : 'User'})`;
+  $('#usersBtn').classList.toggle('hidden', !admin);
+  ['#restoreBtn', '#driveLoadBtn'].forEach(s => $(s).classList.toggle('hidden', !canModify()));
+  $('#viewBanner').classList.toggle('hidden', !other);
+  $('#viewName').textContent = DATA_USER;
+}
+function openData(name) {
+  DATA_USER = name; loadUserData(name); applyRole();
+  T.ym = nowYM() < S.plan.start ? S.plan.start : nowYM(); T.edit = null; T.bsel = undefined; resetForm(); render();
+}
+function startApp(u) {
+  CUR = u; sessionStorage.setItem(SESSION, u.name);
+  document.body.classList.remove('locked'); $('#loginScreen').classList.add('hidden');
+  openData(u.name);
+  if (u.mustChange) openPwd(true);
+}
+$('#loginForm').onsubmit = async e => {
+  e.preventDefault();
+  const name = $('#loginUser').value.trim().toLowerCase(), u = getUsers().find(x => x.name === name), btn = $('#loginForm button');
+  btn.disabled = true;
+  const ok = u && await hashPw($('#loginPass').value, u.salt) === u.hash;
+  if (!ok) { await new Promise(r => setTimeout(r, 700)); $('#loginErr').textContent = 'Wrong username or password.'; btn.disabled = false; return; }
+  $('#loginErr').textContent = ''; $('#loginPass').value = ''; btn.disabled = false; startApp(u);
+};
+$('#showPass').onchange = e => { $('#loginPass').type = e.target.checked ? 'text' : 'password'; };
+$('#logoutBtn').onclick = () => { sessionStorage.removeItem(SESSION); location.reload(); };
+$('#backToMine').onclick = () => openData(CUR.name);
+
+// change password
+function openPwd(forced) {
+  $('#pwdForm').reset(); $('#pwdErr').textContent = '';
+  $('#pwdNote').textContent = forced ? 'For safety you must choose a new password before continuing.' : 'Choose a new password.';
+  $('#pwdCancel').classList.toggle('hidden', !!forced); $('#closePwd').classList.toggle('hidden', !!forced);
+  $('#pwdModal').classList.add('open'); $('#pwdOld').focus();
+}
+$('#pwdBtn').onclick = () => openPwd(false);
+$('#pwdCancel').onclick = $('#closePwd').onclick = () => $('#pwdModal').classList.remove('open');
+$('#pwdForm').onsubmit = async e => {
+  e.preventDefault();
+  const all = getUsers(), u = all.find(x => x.name === CUR.name), o = $('#pwdOld').value, n = $('#pwdNew').value, err = m => { $('#pwdErr').textContent = m; };
+  if (await hashPw(o, u.salt) !== u.hash) return err('Your current password is wrong.');
+  if (n.length < 6) return err('The new password needs at least 6 characters.');
+  if (n !== $('#pwdNew2').value) return err('The two new passwords do not match.');
+  if (n === o) return err('Choose a password different from the current one.');
+  u.salt = newSalt(); u.hash = await hashPw(n, u.salt); u.mustChange = false; putUsers(all); CUR = u;
+  $('#pwdModal').classList.remove('open'); toast('Password changed');
+};
+
+// user management (administrator)
+function renderUsers() {
+  $('#usersList').innerHTML = getUsers().map(u => `<div class="user-row"><div><b>${esc(u.name)}</b> ${u.role === 'admin' ? chip('info', 'Administrator') : chip('ok', u.canEdit ? 'User · can edit' : 'User · add & view only')}${u.mustChange ? ' ' + chip('warn', 'Must change password') : ''}</div><div class="tx-actions">${u.name !== DATA_USER ? `<button type="button" class="btn btn-ghost btn-sm" data-uopen="${esc(u.name)}">Open data</button>` : ''}${u.role === 'user' ? `<button type="button" class="btn btn-ghost btn-sm" data-utoggle="${esc(u.name)}">${u.canEdit ? 'Make add &amp; view only' : 'Allow edit &amp; delete'}</button>` : ''}<button type="button" class="btn btn-ghost btn-sm" data-ureset="${esc(u.name)}">Reset password</button>${u.name !== CUR.name ? `<button type="button" class="tx-action-btn del" data-udel="${esc(u.name)}" aria-label="Delete ${esc(u.name)}">✕</button>` : ''}</div></div>`).join('');
+}
+$('#usersBtn').onclick = () => { $('#userErr').textContent = ''; renderUsers(); $('#usersModal').classList.add('open'); };
+$('#closeUsers').onclick = () => $('#usersModal').classList.remove('open');
+$('#usersModal').onclick = e => { if (e.target.id === 'usersModal') $('#usersModal').classList.remove('open'); };
+$('#userForm').onsubmit = async e => {
+  e.preventDefault();
+  const name = $('#newUser').value.trim().toLowerCase(), pw = $('#newPass').value, all = getUsers(), err = m => { $('#userErr').textContent = m; };
+  if (!/^[a-z0-9._-]{3,20}$/.test(name)) return err('Username: 3 to 20 letters, numbers, dot, dash or underscore.');
+  if (all.some(x => x.name === name)) return err('That username already exists.');
+  if (pw.length < 6) return err('The temporary password needs at least 6 characters.');
+  const salt = newSalt(); all.push({ name, role: $('#newRole').value, salt, hash: await hashPw(pw, salt), mustChange: true, canEdit: $('#newRole').value === 'admin' || $('#newCanEdit').checked }); putUsers(all);
+  $('#userForm').reset(); err(''); renderUsers(); toast(`User ${name} created. They must change the password at first sign-in.`);
+};
+$('#usersList').onclick = async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.utoggle) { const all = getUsers(), u = all.find(x => x.name === b.dataset.utoggle); u.canEdit = !u.canEdit; putUsers(all); renderUsers(); toast(`${u.name}: ${u.canEdit ? 'can now edit and delete own entries' : 'add and view only'}`); }
+  if (b.dataset.uopen) { $('#usersModal').classList.remove('open'); openData(b.dataset.uopen); }
+  if (b.dataset.ureset) {
+    const pw = prompt(`New temporary password for ${b.dataset.ureset} (at least 6 characters)`); if (!pw) return;
+    if (pw.length < 6) { toast('The password needs at least 6 characters'); return; }
+    const all = getUsers(), u = all.find(x => x.name === b.dataset.ureset); u.salt = newSalt(); u.hash = await hashPw(pw, u.salt); u.mustChange = true; putUsers(all); renderUsers(); toast('Password reset');
+  }
+  if (b.dataset.udel) {
+    const n = b.dataset.udel; if (!confirm(`Delete user "${n}" and ALL of their data? This cannot be undone.`)) return;
+    putUsers(getUsers().filter(x => x.name !== n)); localStorage.removeItem(BASE + ':u:' + n);
+    if (DATA_USER === n) openData(CUR.name); renderUsers(); toast(`User ${n} deleted`);
+  }
+};
+
+// start
+(async () => {
+  if (!(window.crypto && crypto.subtle)) { $('#loginErr').textContent = 'Secure sign-in is not available here. Open the app from its https address.'; return; }
+  await ensureAdmin();
+  const s = sessionStorage.getItem(SESSION), u = s && getUsers().find(x => x.name === s);
+  if (u) startApp(u); else $('#loginUser').focus();
+})();
 
 </script>
 </body>
