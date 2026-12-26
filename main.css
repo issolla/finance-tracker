@@ -701,3 +701,67 @@ button, input, select {
     justify-content: flex-end;
   }
 }
+
+/* ==========================================================================
+   ENHANCEMENTS: dark theme, toast, validation, focus
+   ========================================================================== */
+:root { color-scheme: light; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-page: #0f151c; --bg-card: #18212b; --bg-soft: #1d2833;
+  --ink-900: #e8eef5; --ink-700: #c3cfdb; --ink-500: #8b9bad;
+  --ink-300: #3a4856; --ink-200: #28333f; --ink-100: #202b37;
+  --brand: #0f766e; --brand-soft: rgba(45, 212, 191, 0.14);
+  --income: #34d399; --income-soft: rgba(52, 211, 153, 0.14);
+  --expense: #fb7185; --expense-soft: rgba(251, 113, 133, 0.14);
+  --amber: #fbbf24;
+  --shadow-sm: none; --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+:root[data-theme="dark"] .field input:focus,
+:root[data-theme="dark"] .field select:focus,
+:root[data-theme="dark"] .tx-item:hover,
+:root[data-theme="dark"] .tx-action-btn { background: var(--bg-card); }
+:root[data-theme="dark"] .filter-pill.active { color: var(--bg-page); }
+:root[data-theme="dark"] .brand-icon { color: #fff; }
+
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.field.bad input, .field.bad select { border-color: var(--expense); }
+.visually-hidden-input { display: none; }
+.toolbar-actions { flex-wrap: wrap; }
+
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+  background: var(--ink-900); color: var(--bg-card);
+  padding: 10px 16px; border-radius: var(--radius-md);
+  display: flex; align-items: center; gap: 16px;
+  font-size: 0.86rem; box-shadow: var(--shadow-md); z-index: 100;
+}
+.toast button { background: none; border: none; color: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ==========================================================================
+   PLAN, GOALS, INVEST, VOICE
+   ========================================================================== */
+:root { --invest: #4f46e5; }
+:root[data-theme="dark"] { --invest: #a5b4fc; }
+.text-invest { color: var(--invest); }
+.type-toggle { grid-template-columns: repeat(3, 1fr); }
+.type-btn.active.invest { background: var(--bg-card); color: var(--invest); box-shadow: var(--shadow-sm); }
+.plan-card { margin-bottom: 20px; }
+.plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.plan-label { font-size: 0.8rem; font-weight: 600; color: var(--ink-500); margin-bottom: 4px; }
+.plan-big { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+.plan-big small { font-size: 0.9rem; font-weight: 600; color: var(--ink-500); }
+.plan-msg { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--ink-200); font-size: 0.88rem; color: var(--ink-700); }
+.plan-empty { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.meter { position: relative; height: 8px; background: var(--ink-100); border-radius: 999px; margin: 8px 0 6px; }
+.meter > i { display: block; height: 100%; border-radius: 999px; }
+.meter .band { position: absolute; top: -3px; bottom: -3px; border: 2px solid var(--invest); border-radius: 6px; opacity: 0.55; pointer-events: none; }
+.goal-form { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 8px; margin-bottom: 14px; }
+.goal-form input { padding: 8px 10px; border-radius: var(--radius-sm); border: 1px solid var(--ink-300); background: var(--bg-soft); font-size: 0.86rem; min-width: 0; }
+.goal-row { padding: 10px 0; border-top: 1px solid var(--ink-200); display: flex; flex-direction: column; gap: 6px; }
+.goal-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.86rem; }
+#micBtn.listening { background: var(--expense-soft); color: var(--expense); border-color: var(--expense); }
+.topbar .muted-label { max-width: 160px; }
+@media (max-width: 760px) { .plan-grid { grid-template-columns: 1fr; gap: 16px; } .goal-form { grid-template-columns: 1fr 1fr; } .goal-form input:first-child { grid-column: 1 / -1; } }
