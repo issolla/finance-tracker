@@ -4,9 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Personal Monthly Finance — Income &amp; Expenditure</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
 /* ==========================================================================
    PERSONAL MONTHLY FINANCE — CLEAN MODERN LEDGER STYLES
@@ -880,19 +877,41 @@ button, input, select {
 .user-form h3 { font-size: 0.95rem; margin-bottom: 10px; }
 #pwdModal, #usersModal { z-index: 150; }
 
+
+/* Monthly Finance: original visual refresh */
+:root{--bg-page:#f2f5fa;--bg-card:#fff;--bg-soft:#f7f9fc;--ink-900:#17263d;--ink-700:#34465e;--ink-500:#596b82;--ink-200:#dfe6ef;--brand:#254773;--brand-dark:#14243d;--cta:#2563eb;--cta-dark:#1d4ed8;--radius-lg:18px;--shadow-sm:0 3px 14px #14243d09;--shadow-md:0 16px 50px #14243d20}
+:root[data-theme="dark"]{--bg-page:#101827;--bg-card:#182438;--bg-soft:#202e43;--ink-900:#edf2f9;--ink-700:#c8d5e7;--ink-500:#a8bad0;--ink-200:#314157;--brand:#8db5ff;--brand-dark:#101b30;--cta:#3774ed;--cta-dark:#2563eb}
+body,h1,h2,h3,.brand-icon{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.container{max-width:1440px}.main-wrap{padding-top:26px}.topbar{background:#14243d;position:relative}.topbar-inner{gap:14px;padding-top:19px;padding-bottom:19px}.toolbar-actions{width:100%;flex-wrap:wrap;gap:7px;padding-top:12px;border-top:1px solid #ffffff24}.topbar .btn,.topbar select{min-height:36px}.topbar #userLabel{margin-right:4px}.btn-primary{color:white}.btn-primary:hover{color:white}.topbar #logoutBtn{margin-left:auto}.topbar #cloudStatus{flex-basis:100%;order:10;font-size:.76rem}.kpi-card,.card{border-radius:18px;box-shadow:var(--shadow-sm)}.kpi-card{padding:20px;min-width:0}.kpi-value{letter-spacing:-.045em;font-weight:750;overflow-wrap:anywhere}.card-header h2{font-size:1.12rem;letter-spacing:-.025em}.login-screen{background:radial-gradient(ellipse at 20% 15%,#dbe8ff,transparent 55%),var(--bg-page)}:root[data-theme="dark"] .login-screen{background:radial-gradient(ellipse at 20% 15%,#243c61,transparent 55%),var(--bg-page)}.login-card{max-width:420px;padding:36px;box-shadow:0 24px 80px #14243d20}.login-card .brand-icon{width:52px;height:52px;border-radius:15px;background:#254773}.login-card h1{font-size:1.65rem;letter-spacing:-.04em}.login-card .btn-full{margin-top:10px;min-height:44px}.field input,.field select{min-height:40px}.btn:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid #528cff;outline-offset:3px}
+.modal-backdrop:not(.open){visibility:hidden}.modal-backdrop.open{visibility:visible}.modal-backdrop{backdrop-filter:blur(5px)}
+#usersModal .users-card{max-width:900px;max-height:92vh;max-height:92dvh;padding:26px;overflow:auto;border:1px solid var(--ink-200)}
+.um-heading{font-size:1.55rem!important;letter-spacing:-.045em}.um-kicker{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-500);font-weight:700;margin-bottom:4px}.um-sub{color:var(--ink-500);font-size:.86rem;margin-top:4px}.um-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}.um-stat{padding:14px;background:var(--bg-soft);border:1px solid var(--ink-200);border-radius:13px}.um-stat span{display:block;color:var(--ink-500);font-size:.75rem}.um-stat strong{font-size:1.6rem;letter-spacing:-.04em}.um-tools{display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap}.um-search{flex:1;min-width:140px;border:1px solid var(--ink-200);border-radius:10px;background:var(--bg-soft);padding:11px;color:var(--ink-900)}
+#usersList{display:grid;gap:12px}.user-row{display:block;min-width:0;padding:16px;border:1px solid var(--ink-200);background:var(--bg-card);border-radius:15px;box-shadow:var(--shadow-sm)}.um-identity{display:flex;align-items:center;gap:12px;min-width:0}.um-avatar{width:44px;height:44px;flex:0 0 44px;border-radius:14px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);font-weight:800}.um-person{min-width:0;flex:1;overflow-wrap:anywhere}.um-person b{font-size:1rem}.um-email{font-size:.82rem;color:var(--ink-500)}.um-status{font-size:.73rem;font-weight:650;padding:4px 9px;border-radius:20px;background:var(--bg-soft);color:var(--ink-700);white-space:nowrap}.um-status.active{color:var(--income);background:var(--income-soft)}.um-permission{font-size:.78rem;color:var(--ink-500);margin:12px 0}.user-row .tx-actions{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:7px;border-top:1px solid var(--ink-200);padding-top:12px}.user-row .btn{white-space:normal;min-height:34px;max-width:100%;font-size:.78rem}.user-row [data-open]{background:#254773;color:#fff;border-color:#254773}.user-row [data-deleteuser]{color:var(--expense)}.um-more{width:100%;font-size:.8rem}.um-more summary{cursor:pointer;color:var(--ink-700);font-weight:650;padding:7px 0}.um-more-actions{display:flex;gap:7px;flex-wrap:wrap}.um-create{margin:14px 0;border:1px solid var(--ink-200);border-radius:13px;padding:12px;background:var(--bg-soft)}.um-create summary{cursor:pointer;font-weight:700;color:var(--brand)}.um-create .user-form{margin-top:12px}.um-feedback{margin:8px 0;overflow-wrap:anywhere}.um-empty{color:var(--ink-500);padding:18px;text-align:center}.um-privileged{margin:auto;max-height:90vh;overflow:auto;background:var(--bg-card)!important;color:var(--ink-900)!important;border:1px solid var(--ink-200)!important;border-radius:18px!important;box-shadow:var(--shadow-md)}.um-privileged::backdrop{background:#10182799;backdrop-filter:blur(4px)}.um-privileged label{font-size:.85rem;font-weight:600}.um-privileged input{margin-top:5px;border:1px solid var(--ink-300);border-radius:8px;background:var(--bg-soft);color:var(--ink-900)}.um-privileged button{min-height:40px;border-radius:9px;border:1px solid var(--ink-200);background:var(--bg-soft);cursor:pointer;font-weight:650}.um-privileged button[type=submit]{background:var(--cta);color:white}.um-privileged[data-action=delete] button[type=submit]{background:#b91c1c}.um-privileged p{font-size:.85rem;color:var(--ink-700)}
+@media(max-width:600px){#usersModal{padding:9px}#usersModal .users-card{padding:16px}.um-stat{padding:10px}.um-stat strong{font-size:1.25rem}.um-identity{flex-wrap:wrap}.um-status{margin-left:56px}.user-row{padding:12px}.user-row .btn{flex:1 1 auto}.login-card{padding:25px}.topbar #logoutBtn{margin-left:0}.container{padding-left:12px;padding-right:12px}.kpi-card,.card{padding:16px}}
+
+
+/* V2 visual layer: original transaction components remain intact. */
+:root{--bg-page:#f3f6fb;--brand:#245d9c;--cta:#245d9c;--cta-dark:#17477d;--radius-lg:18px}
+:root[data-theme="dark"]{--bg-page:#101827;--brand:#93bfff;--cta:#3774ed;--cta-dark:#2563eb}
+body:not(.locked){padding-left:236px}.topbar{position:fixed;inset:0 auto 0 0;width:236px;overflow-y:auto;background:#12243c;border:0;color:#fff;z-index:40}.topbar-inner{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:28px 18px;gap:25px}.topbar .brand{align-items:flex-start}.topbar .brand h1{font-size:1.06rem;line-height:1.2}.topbar .brand p{font-size:.68rem;line-height:1.4}.topbar .brand-icon{flex:none;background:#2b65a5}.month-controls{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}.month-controls .month-input{min-width:0;max-width:145px}.side-nav{display:grid;gap:4px}.eyebrow{font-size:.68rem;letter-spacing:.14em;font-weight:750;color:var(--ink-500)}.topbar .eyebrow{color:#a4b8d2;padding:0 10px 7px}.side-nav a{color:#dfebf8;text-decoration:none;padding:10px 12px;border-radius:9px;font-size:.88rem}.side-nav a:hover,.side-nav a:focus-visible{background:#ffffff17;color:#fff}.toolbar-actions{display:grid;gap:9px;border-top:1px solid #ffffff26;padding-top:16px}.topbar .toolbar-actions .btn{width:100%;text-align:left;justify-content:flex-start;margin:0}.topbar #userLabel{font-size:.77rem;overflow-wrap:anywhere}.topbar #cloudStatus{order:20;font-size:.75rem;color:#a9e4cb;overflow-wrap:anywhere}.topbar #cloudStatus[data-state="warning"]{color:#ffd184}.topbar #cloudStatus[data-state="pending"]{color:#c6d9f3}.main-wrap{padding:30px clamp(16px,3vw,42px);max-width:1550px}.dashboard-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:0 0 24px}.dashboard-heading h2{font-size:clamp(1.65rem,3vw,2.3rem);letter-spacing:-.05em;line-height:1.15;margin:6px 0}.dashboard-heading p{font-size:.88rem;color:var(--ink-500)}.kpi-card{border-top:3px solid var(--ink-200);padding:19px}.kpi-card:nth-child(1){border-top-color:#16966d}.kpi-card:nth-child(2){border-top-color:#d65b70}.kpi-card:nth-child(3){border-top-color:#528bd1}.kpi-card:nth-child(4){border-top-color:#a78bfa}.kpi-value{font-size:clamp(1.3rem,2.4vw,2rem)}.card{scroll-margin-top:16px}html{scroll-behavior:smooth}.settings-dialog{margin:auto;width:min(760px,94vw);max-height:90vh;overflow:auto;padding:26px;border:1px solid var(--ink-200);border-radius:20px;color:var(--ink-900);background:var(--bg-card);box-shadow:var(--shadow-md)}.settings-dialog::backdrop{background:#0a152b99;backdrop-filter:blur(4px)}.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}.settings-grid section{border:1px solid var(--ink-200);border-radius:14px;background:var(--bg-soft);padding:16px;min-width:0}.settings-grid h3{font-size:1rem}.settings-grid p{font-size:.78rem;color:var(--ink-500);margin:5px 0 12px}.settings-grid section>div{display:grid;gap:8px}.settings-grid .btn{white-space:normal;text-align:left;justify-content:flex-start;min-height:38px}.settings-grid .btn-ghost{color:var(--ink-900);background:var(--bg-card);border:1px solid var(--ink-200)}.settings-grid #driveStatus{font-size:.75rem;overflow-wrap:anywhere}.login-screen{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:0;padding:0;background:var(--bg-card);overflow:auto}.login-intro{min-height:100%;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(145deg,#12243c,#1b4976);color:#f2f7ff;padding:clamp(32px,7vw,110px)}.login-intro .eyebrow{color:#aac7e8}.login-intro h2{font-size:clamp(2.6rem,5vw,5rem);line-height:1.02;letter-spacing:-.065em;margin:26px 0}.login-intro p{font-size:1.1rem;color:#c8d9ef;max-width:380px;margin-bottom:35px}.login-feature{padding:14px 0;border-top:1px solid #ffffff25;font-size:.9rem;color:#e3edfa}.login-card{justify-self:center;width:calc(100% - 48px);max-width:430px;box-shadow:none;border:0;padding:30px}.login-card h1{font-size:2rem}.login-card .field{margin-bottom:15px}.login-card .btn-full{min-height:48px}.login-card .brand-icon{background:#245d9c}.toast{z-index:300}.view-banner{position:sticky;top:0;z-index:41}
+@media(max-width:1180px){.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.main-wrap .content-grid{grid-template-columns:1fr}}
+@media(max-width:900px){body:not(.locked){padding-left:0}.topbar{position:relative;width:auto;overflow:visible}.topbar-inner{padding:15px 18px;gap:12px}.side-nav{display:flex;flex-wrap:wrap;gap:2px}.side-nav .eyebrow{display:none}.side-nav a{padding:7px 9px}.toolbar-actions{display:flex;flex-wrap:wrap;align-items:center}.topbar .toolbar-actions .btn{width:auto}.topbar #cloudStatus{flex-basis:100%}.main-wrap{padding:20px 15px}.month-controls{justify-content:flex-start}.view-banner{position:relative}}
+@media(max-width:600px){.login-screen{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}.login-intro{min-height:0;padding:28px 24px}.login-intro h2{font-size:2.3rem;margin:12px 0}.login-intro p{font-size:.9rem;margin:0}.login-feature{display:none}.login-card{align-self:center;padding:24px 8px}.settings-grid{grid-template-columns:1fr}.settings-dialog{padding:17px}.dashboard-heading{align-items:flex-start;flex-direction:column}.kpi-card{padding:13px}.kpi-value{font-size:1.25rem}}
+
 </style>
 </head>
 <body class="locked">
   <div id="loginScreen" class="login-screen">
+    <aside class="login-intro"><span class="eyebrow">MONTHLY FINANCE</span><h2>Make every month count.</h2><p>A clearer view of your income, spending and savings.</p><div class="login-feature">01 &nbsp; Track your everyday spending</div><div class="login-feature">02 &nbsp; Understand your financial habits</div><div class="login-feature">03 &nbsp; Plan for what matters next</div></aside>
     <form id="loginForm" class="login-card" autocomplete="on">
       <div class="brand-icon" aria-hidden="true">₹</div>
       <h1>Monthly Finance</h1>
-      <p class="card-sub">Sign in to continue</p>
-      <div class="field"><label for="loginUser">Username</label><input type="text" id="loginUser" autocomplete="username" autocapitalize="none" required /></div>
+      <p class="card-sub">Welcome back. Sign in to your personal ledger.</p>
+      <div class="field"><label for="loginUser">Email (or admin)</label><input type="text" id="loginUser" autocomplete="username" autocapitalize="none" required /></div>
       <div class="field"><label for="loginPass">Password</label><input type="password" id="loginPass" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required /></div>
       <label class="checkbox-row"><input type="checkbox" id="showPass" /><span>Show password</span></label>
       <div class="form-feedback err" id="loginErr" role="alert"></div>
-      <button type="submit" class="btn btn-primary btn-full">Sign in</button>
+      <button type="submit" class="btn btn-primary btn-full" disabled>Sign in</button>
     </form>
   </div>
 
@@ -902,7 +921,7 @@ button, input, select {
         <div class="brand-icon" aria-hidden="true">₹</div>
         <div>
           <h1>Monthly Finance</h1>
-          <p>Personal Income &amp; Expenditure Ledger · build 16 Dec</p>
+          <p>Personal Income &amp; Expenditure Ledger</p>
         </div>
       </div>
 
@@ -913,8 +932,8 @@ button, input, select {
         <button type="button" class="btn btn-ghost btn-sm" id="thisMonthBtn">This Month</button>
       </div>
 
-      <div class="toolbar-actions">
-        <span class="muted-label user-label" id="userLabel"></span>
+      <nav class="side-nav" aria-label="Dashboard navigation"><span class="eyebrow">WORKSPACE</span><a href="#dashboardTop">Overview</a><a href="#formHeading">Add transaction</a><a href="#ledgerHeading">Transactions</a><a href="#reportsCard">Reports</a><a href="#goalsHeading">Savings goals</a></nav><div class="toolbar-actions">
+        <span class="muted-label user-label" id="userLabel"></span><button type="button" class="btn btn-primary btn-sm" id="cloudSave">Save to cloud</button><button type="button" class="btn btn-ghost btn-sm" id="cloudLoad">Reload cloud</button><span class="muted-label" id="cloudStatus" role="status"></span>
         <select id="currencySelect" class="select-compact" aria-label="Currency">
           <option value="INR">₹ INR</option>
           <option value="USD">$ USD</option>
@@ -932,6 +951,7 @@ button, input, select {
         <button type="button" class="btn btn-ghost btn-sm hidden" id="usersBtn">Users</button>
         <button type="button" class="btn btn-ghost btn-sm" id="pwdBtn">Password</button>
         <button type="button" class="btn btn-ghost btn-sm" id="logoutBtn">Logout</button>
+        <button type="button" class="btn btn-ghost btn-sm hidden" id="merchantRulesBtn">Merchant Rules</button>
         <button type="button" class="btn btn-ghost btn-sm" id="importCsvBtn" title="Import entries from a CSV file">Import CSV</button>
         <input type="file" id="importFile" accept=".csv,text/csv" class="visually-hidden-input" />
       </div>
@@ -939,7 +959,7 @@ button, input, select {
   </header>
   <div class="view-banner hidden" id="viewBanner" role="status">Viewing and editing <b id="viewName"></b>’s data as administrator. <button type="button" class="link-btn" id="backToMine">Back to my data</button></div>
 
-  <main class="container main-wrap">
+  <main class="container main-wrap" id="dashboardTop"><div class="dashboard-heading"><div><span class="eyebrow">YOUR FINANCES</span><h2>Monthly overview</h2><p>Track, understand and plan your money.</p></div><button type="button" class="btn btn-primary" id="quickEntry">+ Add transaction</button></div>
     <!-- Monthly Summary KPIs -->
     <section class="kpi-grid" aria-label="Monthly Summary">
       <article class="kpi-card">
@@ -1140,6 +1160,7 @@ button, input, select {
     </div>
   </main>
 
+  <dialog id="settingsDialog" class="settings-dialog" aria-labelledby="settingsHeading"><div class="card-header"><div><span class="eyebrow">WORKSPACE</span><h2 id="settingsHeading">Settings</h2><p class="card-sub">Manage your account, preferences and backups.</p></div><button type="button" class="icon-btn" id="settingsClose" aria-label="Close settings">&times;</button></div><div class="settings-grid"><section><h3>My account</h3><p>Manage your sign-in details.</p><div id="settingsAccount"></div></section><section><h3>Preferences</h3><p>Choose how your ledger looks.</p><div id="settingsPrefs"></div></section><section><h3>Backup &amp; recovery</h3><p>Optional copies and recovery. Routine changes save automatically.</p><div id="settingsBackup"></div></section><section><h3>Import &amp; export</h3><p>Manage transaction files and merchant categories.</p><div id="settingsImport"></div></section></div></dialog>
   <div class="modal-backdrop" id="pwdModal" role="dialog" aria-modal="true" aria-labelledby="pwdTitle">
     <div class="modal-card">
       <div class="card-header"><h2 id="pwdTitle">Change password</h2><button type="button" class="icon-btn" id="closePwd" aria-label="Close">&times;</button></div>
@@ -1156,19 +1177,22 @@ button, input, select {
 
   <div class="modal-backdrop" id="usersModal" role="dialog" aria-modal="true" aria-labelledby="usersTitle">
     <div class="modal-card users-card">
-      <div class="card-header"><h2 id="usersTitle">Users</h2><button type="button" class="icon-btn" id="closeUsers" aria-label="Close">&times;</button></div>
-      <div id="usersList"></div>
+      <div class="card-header"><div><p class="um-kicker">Administration</p><h2 class="um-heading" id="usersTitle">User management</h2><p class="um-sub">Manage account access, permissions and financial ledgers.</p></div><button type="button" class="icon-btn" id="closeUsers" aria-label="Close">&times;</button></div>
+      <div class="um-stats"><div class="um-stat"><span>Active users</span><strong id="umActive">0</strong></div><div class="um-stat"><span>Inactive users</span><strong id="umInactive">0</strong></div><div class="um-stat"><span>Archived logins</span><strong id="umArchived">0</strong></div></div>
+      <div class="um-tools"><input id="umSearch" class="um-search" type="search" placeholder="Search name or email" aria-label="Search users"><button type="button" id="umAdd" class="btn btn-primary">+ Add user</button></div>
+      <details class="um-create" id="umCreate"><summary>Create a new account</summary>
       <form id="userForm" class="user-form">
         <h3>Add a user</h3>
         <div class="form-row-2">
           <div class="field"><label for="newUser">Username</label><input type="text" id="newUser" autocapitalize="none" autocomplete="off" required /></div>
-          <div class="field"><label for="newPass">Temporary password</label><input type="text" id="newPass" autocomplete="off" required /></div>
+          <div class="field"><label for="newPass">Password</label><input type="password" id="newPass" autocomplete="off" required /></div>
         </div>
-        <div class="field"><label for="newRole">Role</label><select id="newRole"><option value="user">User (own data only)</option><option value="admin">Administrator (full access)</option></select></div>
+        <div class="field"><label for="newEmail">Email address (used to sign in)</label><input type="email" id="newEmail" autocomplete="off" required /></div>
         <label class="checkbox-row"><input type="checkbox" id="newCanEdit" /><span>Also allow editing and deleting their own entries</span></label>
-        <div class="form-feedback err" id="userErr" role="alert"></div>
         <button type="submit" class="btn btn-primary btn-full">Create user</button>
-      </form>
+      </form></details>
+      <div class="form-feedback err um-feedback" id="userErr" role="alert"></div>
+      <div id="usersList"></div><p id="umNoMatch" class="um-empty hidden">No matching users.</p>
     </div>
   </div>
 
@@ -1196,13 +1220,13 @@ button, input, select {
   </div>
 
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <script>
+  <script type="module">
 'use strict';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const GROUPS = {
   'Housing & Shelter': ['Rent / Home Loan EMI', 'Society / Apartment Maintenance', 'Property Tax & Municipal Fees', 'Home Repairs & Maintenance'],
   'Utilities & Telecom': ['Electricity', 'Water', 'Cooking Gas', 'Internet & Broadband', 'Mobile & DTH'],
-  'Groceries & Kitchen': ['Staples & Provisions', 'Fresh Produce & Dairy', 'Household Consumables', 'Drinking Water'],
+  'Groceries & Kitchen': ['Staples & Provisions', 'Fresh Produce & Dairy', 'Milk & Dairy', 'Household Consumables', 'Drinking Water'],
   'Domestic Help & Services': ['Maid / Housekeeping', 'Cook & Nanny', 'Driver / Car Wash', 'Laundry & Ironing'],
   'Transport & Vehicle': ['Fuel', 'Fuel Car', 'Fuel Scooter', 'Public Transit & Cabs', 'Vehicle Maintenance & Insurance'],
   'Health & Medical': ['Doctor Consultations & Diagnostics', 'Medicines & Pharmacy', 'Health Insurance'],
@@ -1238,7 +1262,7 @@ const guessMode = s => /credit card/.test(s) ? 'Credit Card' : /icici/.test(s) ?
 const CLS = { income: 'text-income', expense: 'text-expense', invest: 'text-invest', transfer: 'text-transfer' }, SGN = { income: '+', expense: '−', invest: '→ ', transfer: '⇄ ' };
 const T = { ym: nowYM() < S.plan.start ? S.plan.start : nowYM(), type: 'expense', filter: 'all', cat: 'all', q: '', sort: 'dateDesc', edit: null };
 
-const save = () => { if (!KEY) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const save = () => { if (CUR) { dirty = true; scheduleAutoSave(); } updateCloudStatus(); };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = n => new Intl.NumberFormat(S.cur === 'INR' ? 'en-IN' : 'en-US', { style: 'currency', currency: S.cur, maximumFractionDigits: n % 1 ? 2 : 0 }).format(n);
 const sum = a => a.reduce((t, x) => t + x.amount, 0);
@@ -1338,7 +1362,7 @@ function render() {
   const sorters = { dateDesc: (a, b) => b.date.localeCompare(a.date), dateAsc: (a, b) => a.date.localeCompare(b.date), amtDesc: (a, b) => b.amount - a.amount };
   list.sort(sorters[T.sort]);
   $('#ledgerSubtitle').textContent = `${list.length} of ${tx.length} entries · ${mLabel(T.ym)}`;
-  $('#ledgerList').innerHTML = list.length ? list.map(t => `<div class="tx-item"><div class="tx-main"><div class="tx-title">${esc(t.title)}${t.recurring ? ' <span class="tx-badge">Recurring</span>' : ''}</div><div class="tx-meta">${t.date.slice(8)} ${mLabel(T.ym).split(' ')[0]} · ${esc(t.category)}${t.mode ? ' · ' + esc(t.mode) : ''}${t.notes ? ' · ' + esc(t.notes) : ''}</div></div><div class="tx-amount ${CLS[t.type]}">${SGN[t.type]}${fmt(t.amount)}</div>${canModify() ? `<div class="tx-actions"><button class="tx-action-btn" data-edit="${t.id}" aria-label="Edit ${esc(t.title)}">✎</button><button class="tx-action-btn del" data-del="${t.id}" aria-label="Delete ${esc(t.title)}">✕</button></div>` : '<div></div>'}</div>`).join('')
+  $('#ledgerList').innerHTML = list.length ? list.map(t => `<div class="tx-item"><div class="tx-main"><div class="tx-title">${esc(t.title)}${t.recurring ? ' <span class="tx-badge">Recurring</span>' : ''}</div><div class="tx-meta">${t.date.slice(8)} ${mLabel(T.ym).split(' ')[0]} · ${esc(t.category)}${t.mode ? ' · ' + esc(t.mode) : ''}${t.notes ? ' · ' + esc(t.notes) : ''}</div></div><div class="tx-amount ${CLS[t.type]}">${SGN[t.type]}${fmt(t.amount)}</div>${canModify() ? `<div class="tx-actions"><button class="tx-action-btn" data-edit="${esc(t.id)}" aria-label="Edit ${esc(t.title)}">✎</button><button class="tx-action-btn del" data-del="${esc(t.id)}" aria-label="Delete ${esc(t.title)}">✕</button></div>` : '<div></div>'}</div>`).join('')
     : `<div class="empty-state">${tx.length ? 'No entries match these filters.' : 'Nothing logged for ' + mLabel(T.ym) + '. Add your first entry on the left.'}</div>`;
 }
 
@@ -1428,16 +1452,17 @@ $('#exportCsvBtn').onclick = () => {
 $('#backupBtn').onclick = () => download(`finance-backup-${DATA_USER}-${today()}.json`, JSON.stringify(S, null, 2), 'application/json');
 $('#restoreBtn').onclick = () => $('#restoreFile').click();
 $('#restoreFile').onchange = async e => {
+  if (!canModify()) { e.target.value=''; return; }
   try {
-    const d = JSON.parse(await e.target.files[0].text()); if (!Array.isArray(d.tx)) throw 0;
-    const before = JSON.stringify(S); S = { ...S, ...d }; normalize(); migrateCats(); save(); render();
+    const owner = targetUid; const d = JSON.parse(await e.target.files[0].text()); if(owner!==targetUid) throw new Error("Ledger changed"); if (!Array.isArray(d.tx)) throw 0; if (!confirm("Replace the current working records with this backup? Cloud data changes only when you click Save to cloud.")) { e.target.value = ""; return; }
+    const before = JSON.stringify(S); recoveryHold=true; S = { ...S, ...d }; normalize(); migrateCats(); save(); render();
     toast(`Restored ${d.tx.length} entries`, 'Undo', () => { S = JSON.parse(before); save(); render(); });
   } catch { toast('That file is not a valid backup'); }
   e.target.value = '';
 };
 
 addEventListener('keydown', e => {
-  if (e.key === 'Escape') { closeB(); ['#usersModal'].forEach(s => $(s).classList.remove('open')); if (!CUR || !CUR.mustChange) $('#pwdModal').classList.remove('open'); }
+  if (e.key === 'Escape') { closeB(); ['#usersModal'].forEach(s => $(s).classList.remove('open'));  $('#pwdModal').classList.remove('open'); }
   if (e.key === 'n' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $('#txAmount').focus(); }
 });
 
@@ -1484,7 +1509,7 @@ $('#planCard').onclick = e => { if (e.target.closest('[data-plan]')) openPlan();
 
 // ---------- Goals ----------
 function renderGoals() {
-  $('#goalList').innerHTML = S.goals.length ? S.goals.map(g => { const p = Math.min(100, g.saved / g.target * 100); return `<div class="goal-row"><div class="goal-top"><b>${esc(g.name)}</b><span>${fmt(g.saved)} / ${fmt(g.target)}</span></div><div class="cat-track"><div class="cat-fill" style="width:${p}%;background:var(--invest)"></div></div><div class="goal-top"><span class="muted-label">${Math.round(p)}% · ${fmt(Math.max(0, g.target - g.saved))} to go</span><span class="tx-actions"><button class="tx-action-btn" data-gadd="${g.id}" aria-label="Add money to ${esc(g.name)}">+</button><button class="tx-action-btn del" data-gdel="${g.id}" aria-label="Delete goal ${esc(g.name)}">✕</button></span></div></div>`; }).join('')
+  $('#goalList').innerHTML = S.goals.length ? S.goals.map(g => { const p = Math.min(100, g.saved / g.target * 100); return `<div class="goal-row"><div class="goal-top"><b>${esc(g.name)}</b><span>${fmt(g.saved)} / ${fmt(g.target)}</span></div><div class="cat-track"><div class="cat-fill" style="width:${p}%;background:var(--invest)"></div></div><div class="goal-top"><span class="muted-label">${Math.round(p)}% · ${fmt(Math.max(0, g.target - g.saved))} to go</span><span class="tx-actions"><button class="tx-action-btn" data-gadd="${esc(g.id)}" aria-label="Add money to ${esc(g.name)}">+</button><button class="tx-action-btn del" data-gdel="${esc(g.id)}" aria-label="Delete goal ${esc(g.name)}">✕</button></span></div></div>`; }).join('')
     : '<div class="empty-state">No goals yet. Add one, such as an emergency fund.</div>';
 }
 $('#goalForm').onsubmit = e => {
@@ -1559,54 +1584,92 @@ $('#micBtn').onclick = () => {
 };
 if (!SR) $('#micBtn').title = 'Not supported in this browser';
 
-// ---------- Google Drive ----------
-const driveName = () => DATA_USER === 'admin' ? 'finance-tracker-backup.json' : `finance-tracker-backup-${DATA_USER}.json`, lastKey = () => KEY + '-last-drive';
+// ---------- Google Drive: manual, versioned, own-ledger backups ----------
+const DRIVE_CLIENT = '344012810999-200iidtg0o876mvhflhf9msl468qmhcv.apps.googleusercontent.com';
+const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file';
 const dstat = m => { $('#driveStatus').textContent = m; };
-let dTok = null;
 function driveAuth() {
-  return new Promise((res, rej) => {
-    if (dTok && Date.now() < dTok.exp) return res(dTok.t);
-    if (!(window.google && google.accounts)) return rej(new Error('Google sign-in did not load. Check your internet connection.'));
-    if (!G.id) {
-      const id = prompt('One-time setup: paste your Google OAuth Client ID (Web application) to enable Drive:');
-      if (!id) return rej(new Error('Drive setup cancelled')); G.id = id.trim(); save();
-    }
-    google.accounts.oauth2.initTokenClient({
-      client_id: G.id, scope: 'https://www.googleapis.com/auth/drive.file',
-      callback: r => { if (r.error) { if (r.error === 'invalid_client') { G.id = ''; save(); } return rej(new Error('Google sign-in failed: ' + r.error)); } dTok = { t: r.access_token, exp: Date.now() + (r.expires_in - 60) * 1000 }; res(dTok.t); },
-      error_callback: e => rej(new Error('Sign-in closed (' + (e.type || 'error') + ')'))
-    }).requestAccessToken();
+  return new Promise((resolve,reject) => {
+    if (!window.google?.accounts?.oauth2) return reject(new Error('Google sign-in is unavailable. Refresh and check your connection.'));
+    const client = google.accounts.oauth2.initTokenClient({client_id:DRIVE_CLIENT, scope:DRIVE_SCOPE, include_granted_scopes:false,
+      callback:r=>{if(r.error || !r.access_token) return reject(new Error('Google authorization failed: '+(r.error || 'no token'))); if(!google.accounts.oauth2.hasGrantedAllScopes(r,DRIVE_SCOPE)) return reject(new Error('Drive permission was not granted')); resolve(r.access_token);},
+      error_callback:e=>reject(new Error('Google authorization closed: '+(e.type || 'error')))});
+    client.requestAccessToken({prompt:'select_account'});
   });
 }
-async function driveFind(t) {
-  const r = await fetch(`https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(`name='${driveName()}' and trashed=false`)}&fields=files(id,modifiedTime)`, { headers: { Authorization: 'Bearer ' + t } });
-  if (!r.ok) throw new Error('Drive search failed (' + r.status + ')');
-  return (await r.json()).files[0] || null;
+function driveOwnContext() {
+  if (!CUR || busy || CUR.uid !== targetUid) throw new Error('Open your own ledger before using Google Drive.');
+  if (dirty) throw new Error('Save your intentional changes to cloud or reload first.');
+  return {uid:CUR.uid, project:config.projectId, rev:revision};
+}
+async function driveCheck(c, restore=false) {
+  if (!CUR || CUR.uid!==c.uid || targetUid!==c.uid || auth.currentUser?.uid!==c.uid || config.projectId!==c.project || dirty || revision!==c.rev) throw new Error('Your ledger changed. Start again.');
+  if (!adminSession()) {
+    const p=await fs.getDocFromServer(fs.doc(db,'profiles',c.uid));
+    if(!p.exists() || p.data().active!==true || (restore && p.data().canEdit!==true)) throw new Error('Your administrator has not enabled this action.');
+  }
+  const snap=await fs.getDocFromServer(fs.doc(db,'ledgers',c.uid));
+  const data=decodeLedger(snap);
+  if(data.rev!==c.rev) throw new Error('Cloud data changed in another browser. Reload cloud and try again.');
+  return data;
+}
+async function driveRequest(token,url,opts={}) {
+  const r=await fetch(url,{...opts,headers:{...opts.headers,Authorization:'Bearer '+token},cache:'no-store'});
+  if(!r.ok) throw new Error('Google Drive request failed ('+r.status+'). Check authorization and try again.');
+  return r;
+}
+function driveValidate(d,c) {
+  if (!d || d.schema!=='monthly-finance-backup-v1' || d.project!==c.project || d.uid!==c.uid || !Number.isSafeInteger(d.revision) || d.revision<1) throw new Error('Backup belongs to another user/environment or has an unsupported format.');
+  const s=d.state;
+  if(!s || !Array.isArray(s.tx) || !Object.hasOwn(SYM,s.cur) || !s.plan || typeof s.plan!=='object' || !/^\d{4}-\d{2}$/.test(s.plan.start) || s.tx.some(t=>!t || typeof t.id!=='string' || typeof t.title!=='string' || typeof t.date!=='string' || !/^\d{4}-\d{2}-\d{2}$/.test(t.date) || !Number.isFinite(t.amount) || !['income','expense','invest','transfer'].includes(t.type))) throw new Error('Invalid financial backup.');
+  if(new TextEncoder().encode(JSON.stringify(s)).length>900000) throw new Error('Backup exceeds the current ledger size limit.');
+  return structuredClone(s);
 }
 async function driveSave() {
+  let locked=false;
   try {
-    dstat('Saving…'); const t = await driveAuth(), f = await driveFind(t), { clientId, ...data } = S, last = localStorage.getItem(lastKey());
-    if (f && last && new Date(f.modifiedTime) > new Date(last) && !confirm('The copy in Drive is newer (maybe saved from another device). Overwrite it?')) { dstat('Save cancelled'); return; }
-    const body = JSON.stringify({ ...data, savedAt: new Date().toISOString() }, null, 2); let r;
-    if (f) r = await fetch(`https://www.googleapis.com/upload/drive/v3/files/${f.id}?uploadType=media`, { method: 'PATCH', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }, body });
-    else { const b = 'fb' + Date.now(); r = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart', { method: 'POST', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'multipart/related; boundary=' + b }, body: `--${b}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify({ name: driveName() })}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${body}\r\n--${b}--` }); }
-    if (!r.ok) { if (r.status === 401) dTok = null; throw new Error('Upload failed (' + r.status + ')'); }
-    localStorage.setItem(lastKey(), new Date().toISOString()); dstat('Saved to Drive ✓ ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
-  } catch (e) { dstat(''); toast(e.message); }
+    const c=driveOwnContext(); if(c.rev<1) throw new Error('Save your ledger to cloud before creating a Drive backup.');
+    setBusy(true); locked=true; dstat('Authorizing Google Drive…');
+    const token=await driveAuth(); const {state}=await driveCheck(c);
+    if(!confirm('Create a new backup of your own saved ledger in the Google account you selected? Existing backups will not be overwritten.')) {dstat('Backup cancelled');return;}
+    const savedAt=new Date().toISOString(); const body={schema:'monthly-finance-backup-v1',project:c.project,uid:c.uid,revision:c.rev,savedAt,state};
+    driveValidate(body,c);
+    const metadata={name:'finance-'+c.project+'-'+c.uid+'-'+savedAt.replace(/[:.]/g,'-')+'.json',mimeType:'application/json',appProperties:{kind:'monthly-finance-v1',project:c.project,uid:c.uid}};
+    const boundary='finance_'+crypto.randomUUID().replace(/-/g,'');
+    const multipart='--'+boundary+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify(metadata)+'\r\n--'+boundary+'\r\nContent-Type: application/json\r\n\r\n'+JSON.stringify(body)+'\r\n--'+boundary+'--\r\n';
+    dstat('Saving backup…');
+    await driveRequest(token,'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+boundary},body:multipart});
+    dstat('Drive backup saved · '+new Date(savedAt).toLocaleString()); toast('Google Drive backup created');
+  } catch(e){dstat('Backup not completed');toast(e.message);} finally {if(locked)setBusy(false);}
+}
+async function driveList(token,c) {
+  const q="trashed=false and appProperties has { key='kind' and value='monthly-finance-v1' } and appProperties has { key='project' and value='"+c.project+"' } and appProperties has { key='uid' and value='"+c.uid+"' }";
+  const params=new URLSearchParams({q,fields:'nextPageToken,files(id,name,createdTime,size)',orderBy:'createdTime desc',pageSize:'100',spaces:'drive'});
+  const data=await (await driveRequest(token,'https://www.googleapis.com/drive/v3/files?'+params)).json();
+  return data.files||[];
 }
 async function driveLoad() {
+  let locked=false;
   try {
-    dstat('Loading…'); const t = await driveAuth(), f = await driveFind(t);
-    if (!f) { dstat(''); toast('No backup found in your Drive yet. Use Save to Drive first.'); return; }
-    if (!confirm('Replace the data on this device with the Drive copy?')) { dstat(''); return; }
-    const r = await fetch(`https://www.googleapis.com/drive/v3/files/${f.id}?alt=media`, { headers: { Authorization: 'Bearer ' + t } });
-    if (!r.ok) throw new Error('Download failed (' + r.status + ')');
-    const d = await r.json(); if (!Array.isArray(d.tx)) throw new Error('That Drive file is not a valid backup');
-    const before = JSON.stringify(S); S = { ...S, ...d }; normalize(); migrateCats(); save(); localStorage.setItem(lastKey(), new Date().toISOString()); render();
-    dstat('Loaded from Drive ✓'); toast(`Loaded ${d.tx.length} entries`, 'Undo', () => { S = JSON.parse(before); save(); render(); });
-  } catch (e) { dstat(''); toast(e.message); }
+    const c=driveOwnContext(); if(!canModify()) throw new Error('Restore requires edit permission.');
+    setBusy(true);locked=true;dstat('Authorizing Google Drive…');
+    const token=await driveAuth(); await driveCheck(c,true);
+    const files=await driveList(token,c); if(!files.length) {dstat('No matching Drive backups');toast('No backups for your ledger in this Google account.');return;}
+    const options=files.slice(0,20);
+    const choice=prompt('Choose a backup number (latest '+options.length+'):\n'+options.map((f,i)=>(i+1)+'. '+new Date(f.createdTime).toLocaleString()).join('\n'),'1');
+    if(choice===null){dstat('Restore cancelled');return;}
+    if(!/^\d+$/.test(choice) || !options[Number(choice)-1])throw new Error('Invalid backup selection.');
+    const file=options[Number(choice)-1]; if(Number(file.size)>1100000)throw new Error('Backup file is too large.');
+    const data=await (await driveRequest(token,'https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(file.id)+'?alt=media')).json();
+    const next=driveValidate(data,c); await driveCheck(c,true);
+    if(!confirm('Restore '+next.tx.length+' entries ('+next.cur+') from '+new Date(data.savedAt).toLocaleString()+' into your working ledger? Your current ledger will be downloaded as a JSON backup first. Firestore will NOT change until you explicitly click Save to cloud.')){dstat('Restore cancelled');return;}
+    download('finance-before-drive-restore-'+today()+'.json',JSON.stringify(S,null,2),'application/json');
+    const old=S, oldMonth=T.ym;
+    try {recoveryHold=true; S=next; normalize(); migrateCats(); T.ym=nowYM()<S.plan.start?S.plan.start:nowYM(); T.bsel=undefined;resetForm();render();save();} catch(e){S=old;T.ym=oldMonth;resetForm();render();throw e;}
+    dstat('Drive copy loaded · review then Save to cloud'); toast('Backup loaded into working ledger; cloud unchanged');
+  } catch(e){dstat('Restore not completed');toast(e.message);} finally {if(locked)setBusy(false);}
 }
-$('#driveSaveBtn').onclick = driveSave; $('#driveLoadBtn').onclick = driveLoad;
+$('#driveSaveBtn').onclick=driveSave; $('#driveLoadBtn').onclick=driveLoad;
 
 // ---------- CSV import ----------
 function parseCSV(text) {
@@ -1628,6 +1691,54 @@ function toISO(s) {
   else if ((m = s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})$/))) iso = `${m[3].length === 2 ? '20' + m[3] : m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
   return iso && !isNaN(Date.parse(iso)) ? iso : null;
 }
+// Merchant rules are private to the administrator's own ledger in this trial.
+function ownMerchantLedger() { return !!CUR && adminSession() && targetUid === CUR.uid; }
+function merchantMatch(text, alias) {
+  const words = v => String(v || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const a = words(alias);
+  return !!a && (' ' + words(text) + ' ').includes(' ' + a + ' ');
+}
+function merchantCategory(type, title, notes) {
+  if (!ownMerchantLedger() || type !== 'expense' || !Array.isArray(S.merchantRules)) return null;
+  const rule = S.merchantRules.find(r => r && Array.isArray(r.aliases) && CATS.expense.includes(r.category) && r.aliases.some(a => merchantMatch(title, a) || merchantMatch(notes, a)));
+  return rule ? rule.category : null;
+}
+function openMerchantRules() {
+  if (!ownMerchantLedger() || busy) return;
+  const ledger = targetUid;
+  const rules = (Array.isArray(S.merchantRules) ? S.merchantRules : []).filter(r => r && Array.isArray(r.aliases) && CATS.expense.includes(r.category)).map(r => ({aliases: [...r.aliases], category:r.category}));
+  if (!Array.isArray(S.merchantRules)) rules.push({aliases:['Devendra','Devindra'], category:'Milk & Dairy'});
+  const dlg = document.createElement('dialog');
+  dlg.style.cssText = 'padding:24px;border:1px solid #aaa;border-radius:12px;width:min(90%,560px);max-height:85vh;overflow:auto;background:#fff;color:#222';
+  const heading = document.createElement('h3'); heading.textContent='Merchant Rules — Administrator'; dlg.append(heading);
+  const help=document.createElement('p'); help.textContent='Match merchant names in expense descriptions or notes. Rules apply to future CSV imports. Existing expenses change only if you choose the checkbox below.'; dlg.append(help);
+  const rows=document.createElement('div'); dlg.append(rows);
+  function draw() {
+    rows.replaceChildren();
+    rules.forEach((r,i)=>{
+      const line=document.createElement('div'); line.style.cssText='display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin:10px 0';
+      const name=document.createElement('input'); name.value=r.aliases.join(', '); name.placeholder='Merchant names, comma separated'; name.setAttribute('aria-label','Merchant aliases'); name.style.minWidth='0'; name.oninput=()=>{r.aliases=name.value.split(',').map(x=>x.trim()).filter(Boolean);};
+      const cat=document.createElement('select'); cat.innerHTML=catOptions('expense',r.category); cat.setAttribute('aria-label','Expense category'); cat.style.minWidth='0'; cat.onchange=()=>{r.category=cat.value;};
+      const del=document.createElement('button'); del.textContent='Remove'; del.onclick=()=>{rules.splice(i,1);draw();};
+      line.append(name,cat,del); rows.append(line);
+    });
+  }
+  draw();
+  const add=document.createElement('button'); add.textContent='Add rule'; add.onclick=()=>{rules.push({aliases:[],category:'Miscellaneous'});draw();}; dlg.append(add);
+  const label=document.createElement('label'); label.style.cssText='display:block;margin:18px 0'; const apply=document.createElement('input'); apply.type='checkbox'; apply.checked=true; label.append(apply,document.createTextNode(' Apply rules to existing matching expenses')); dlg.append(label);
+  const actions=document.createElement('div'); actions.style.cssText='display:flex;gap:10px;justify-content:flex-end';
+  const cancel=document.createElement('button'); cancel.textContent='Cancel'; cancel.onclick=()=>dlg.close();
+  const ok=document.createElement('button'); ok.textContent='Apply rules'; ok.onclick=()=>{
+    if (!ownMerchantLedger() || busy || targetUid!==ledger) {dlg.close();return;}
+    if (rules.some(r=>!r.aliases.length || !CATS.expense.includes(r.category))) {alert('Enter at least one merchant name for each rule.');return;}
+    const next=rules.map(r=>({aliases:[...new Set(r.aliases)],category:r.category}));
+    const edits=apply.checked?S.tx.filter(t=>t.type==='expense').map(t=>({t,rule:next.find(r=>r.aliases.some(a=>merchantMatch(t.title,a)||merchantMatch(t.notes,a)))})).filter(x=>x.rule && x.t.category!==x.rule.category):[];
+    if (!confirm('Save '+next.length+' merchant rule(s) and recategorize '+edits.length+' existing expense(s)? Amounts and dates will not change.')) return;
+    S.merchantRules=next; edits.forEach(x=>{x.t.category=x.rule.category;}); save(); resetForm(); render(); dlg.close(); toast(edits.length+' expense(s) updated. Click Save to cloud to keep the rules and changes.');
+  };
+  actions.append(cancel,ok); dlg.append(actions); dlg.addEventListener('close',()=>dlg.remove(),{once:true}); document.body.append(dlg); dlg.showModal();
+}
+$('#merchantRulesBtn').onclick=openMerchantRules;
 function importCSV(text) {
   const rows = parseCSV(text); if (rows.length < 2) throw new Error('The file has no data rows');
   const hd = rows[0].map(h => h.trim().toLowerCase()), find = (...n) => hd.findIndex(h => n.some(x => h.includes(x)));
@@ -1647,12 +1758,13 @@ function importCSV(text) {
     const title = g(ci.title).replace(/^'(?=[=+\-@])/, '') || 'Imported entry', s = (title + ' ' + g(ci.cat)).toLowerCase();
     const ALIAS = {}, cl = g(ci.cat).toLowerCase();
     const given = CATS[type].find(c => c.toLowerCase() === (ALIAS[cl] || cl).toLowerCase());
-    const category = given || (MAP[type].find(([, re]) => re.test(s)) || [type === 'expense' ? (LEGACY[g(ci.cat).toLowerCase()] || 'Miscellaneous') : (DEFCAT[type] || 'Other')])[0];
+    const category = merchantCategory(type, title, g(ci.note)) || given || (MAP[type].find(([, re]) => re.test(s)) || [type === 'expense' ? (LEGACY[g(ci.cat).toLowerCase()] || 'Miscellaneous') : (DEFCAT[type] || 'Other')])[0];
     const key = [date, type, amt, title.toLowerCase()].join('|');
     if (seen.has(key)) { dup++; return; } seen.add(key);
     add.push({ id: uid(), type, amount: amt, date, title, category, mode: MODES.find(m => m.toLowerCase() === g(ci.mode).toLowerCase()) || guessMode((g(ci.mode) + ' ' + g(ci.note)).toLowerCase()), notes: g(ci.note).replace(/^'(?=[=+\-@])/, ''), recurring: /^(yes|true|1)/i.test(g(ci.rec)) });
   });
   if (!add.length) { toast(`Nothing imported${dup ? ': all ' + dup + ' rows already exist' : ''}${bad ? ', ' + bad + ' rows could not be read' : ''}`); return; }
+  if(!confirm(`Append ${add.length} new entries? ${dup} duplicate candidate(s) skipped; ${bad} unreadable row(s). Existing entries will not be replaced.`))return;
   S.tx.push(...add); save();
   const latest = add.map(t => t.date.slice(0, 7)).sort().pop();
   T.ym = latest; render();
@@ -1662,7 +1774,8 @@ function importCSV(text) {
 $('#importCsvBtn').onclick = () => $('#importFile').click();
 $('#importFile').onchange = async e => {
   const f = e.target.files[0]; if (!f) return;
-  try { importCSV(await f.text()); } catch (err) { toast(err.message); }
+  const owner=targetUid, user=CUR?.uid;
+  try { const text=await f.text(); if(busy || owner!==targetUid || user!==CUR?.uid) throw new Error("Ledger changed; select the file again."); importCSV(text); } catch (err) { toast(err.message); }
   e.target.value = '';
 };
 
@@ -1717,13 +1830,13 @@ function repDue() {
   const days = T.dueDays, items = dueItems(days), pend = items.filter(i => !i.paid), od = items.filter(i => i.overdue);
   const rows = items.map(i => {
     const st = i.paid ? chip('ok', 'Paid') : i.overdue ? chip('bad', 'Overdue by ' + -i.diff + 'd') : i.diff <= 3 ? chip('warn', i.diff === 0 ? 'Due today' : 'Due in ' + i.diff + 'd') : chip('info', 'Due in ' + i.diff + 'd');
-    return `<div class="rep-row"><div><b>${esc(i.b.name)}</b><div class="tx-meta">${new Date(i.due + 'T00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })} · ${esc(i.b.category)}</div></div><div class="tx-amount">${fmt(i.b.amount)}</div><div>${st}</div><div>${i.paid ? '' : `<button type="button" class="btn btn-ghost btn-sm" data-paid="${i.b.id}" data-due="${i.due}">Mark paid</button>`}</div></div>`;
+    return `<div class="rep-row"><div><b>${esc(i.b.name)}</b><div class="tx-meta">${new Date(i.due + 'T00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })} · ${esc(i.b.category)}</div></div><div class="tx-amount">${fmt(i.b.amount)}</div><div>${st}</div><div>${i.paid ? '' : `<button type="button" class="btn btn-ghost btn-sm" data-paid="${esc(i.b.id)}" data-due="${esc(i.due)}">Mark paid</button>`}</div></div>`;
   }).join('');
   return `<div class="rep-verdict">${od.length ? chip('bad', od.length + ' overdue') : pend.length ? chip('warn', pend.length + ' pending') : chip('ok', 'All clear')} <span>${pend.length ? fmt(sum(pend.map(i => ({ amount: i.b.amount })))) + ' still to pay in the next ' + days + ' days.' : 'Nothing pending in the next ' + days + ' days.'}</span>
     <span class="rep-days"><button type="button" class="filter-pill ${days === 7 ? 'active' : ''}" data-days="7">7 days</button><button type="button" class="filter-pill ${days === 15 ? 'active' : ''}" data-days="15">15 days</button></span></div>
   ${rows || '<div class="empty-state">' + (S.bills.length ? 'No bills due in this window.' : 'Add your regular bills below to track due dates.') + '</div>'}
   <form id="billForm" class="bill-form"><input type="text" id="billName" placeholder="Bill, e.g. Electricity" aria-label="Bill name" /><input type="number" id="billAmt" min="1" step="any" placeholder="Amount" aria-label="Amount" /><input type="number" id="billDay" min="1" max="31" placeholder="Due day" aria-label="Due day of month" /><select id="billCat" aria-label="Category">${catOptions('expense', 'Electricity')}<optgroup label="Transfers">${catOptions('transfer')}</optgroup></select><button type="submit" class="btn btn-primary btn-sm">Add bill</button></form>
-  ${S.bills.length ? `<p class="card-sub">Tracked: ${S.bills.map(b => `${esc(b.name)} (${b.day}) <button type="button" class="link-btn" data-delbill="${b.id}" aria-label="Remove ${esc(b.name)}">remove</button>`).join(' · ')}</p>` : ''}
+  ${S.bills.length ? `<p class="card-sub">Tracked: ${S.bills.map(b => `${esc(b.name)} (${b.day}) <button type="button" class="link-btn" data-delbill="${esc(b.id)}" aria-label="Remove ${esc(b.name)}">remove</button>`).join(' · ')}</p>` : ''}
   <p class="card-sub">A bill counts as paid when an expense with its name exists in that month, or when you click Mark paid.</p>`;
 }
 
@@ -1820,123 +1933,140 @@ $('#budgetCard').addEventListener('submit', e => {
   v > 0 ? S.budgets[k] = v : delete S.budgets[k]; T.bsel = k; save(); renderBudget();
 });
 
-// ---------- Users & login ----------
-// Note: this is a convenience gate in the browser, not server-side security. See the notes shown to the administrator.
-const USERS_KEY = BASE + ':users', SESSION = BASE + ':session';
-let CUR = null, DATA_USER = null;
-const canModify = () => !CUR || CUR.role === 'admin' || !!CUR.canEdit;
-const getUsers = () => { try { return JSON.parse(localStorage.getItem(USERS_KEY) || '[]'); } catch (e) { return []; } };
-const putUsers = u => localStorage.setItem(USERS_KEY, JSON.stringify(u));
-const enc = new TextEncoder();
-const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b)));
-const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-const newSalt = () => b64(crypto.getRandomValues(new Uint8Array(16)));
-async function hashPw(pw, salt) {
-  const key = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveBits']);
-  return b64(await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: unb64(salt), iterations: 150000, hash: 'SHA-256' }, key, 256));
-}
-async function ensureAdmin() {
-  if (getUsers().length) return;
-  const salt = newSalt(); putUsers([{ name: 'admin', role: 'admin', salt, hash: await hashPw('abc@123', salt), mustChange: true }]);
-}
-function loadUserData(name) {
-  KEY = BASE + ':u:' + name;
-  let raw = localStorage.getItem(KEY);
-  if (!raw && name === 'admin') raw = localStorage.getItem(BASE); // data saved before logins existed
-  S = { tx: [], cur: 'INR', dark: matchMedia('(prefers-color-scheme: dark)').matches };
-  try { Object.assign(S, JSON.parse(raw || '{}')); } catch (e) {}
-  normalize(); migrateCats(); save();
-}
-function applyRole() {
-  const admin = CUR.role === 'admin', other = DATA_USER !== CUR.name;
-  $('#userLabel').textContent = `👤 ${CUR.name} (${admin ? 'Administrator' : 'User'})`;
-  $('#usersBtn').classList.toggle('hidden', !admin);
-  ['#restoreBtn', '#driveLoadBtn'].forEach(s => $(s).classList.toggle('hidden', !canModify()));
-  $('#viewBanner').classList.toggle('hidden', !other);
-  $('#viewName').textContent = DATA_USER;
-}
-function openData(name) {
-  DATA_USER = name; loadUserData(name); applyRole();
-  T.ym = nowYM() < S.plan.start ? S.plan.start : nowYM(); T.edit = null; T.bsel = undefined; resetForm(); render();
-}
-function startApp(u) {
-  CUR = u; sessionStorage.setItem(SESSION, u.name);
-  document.body.classList.remove('locked'); $('#loginScreen').classList.add('hidden');
-  openData(u.name);
-  if (u.mustChange) openPwd(true);
-}
-$('#loginForm').onsubmit = async e => {
-  e.preventDefault();
-  const name = $('#loginUser').value.trim().toLowerCase(), u = getUsers().find(x => x.name === name), btn = $('#loginForm button');
-  btn.disabled = true;
-  const ok = u && await hashPw($('#loginPass').value, u.salt) === u.hash;
-  if (!ok) { await new Promise(r => setTimeout(r, 700)); $('#loginErr').textContent = 'Wrong username or password.'; btn.disabled = false; return; }
-  $('#loginErr').textContent = ''; $('#loginPass').value = ''; btn.disabled = false; startApp(u);
+// ---------- Firebase Authentication and Firestore ----------
+let CUR = null, DATA_USER = null, dirty = false, revision = 0, busy = false;
+let autoTimer=null, autoFailed=false, recoveryHold=false;
+let auth, db, sdk, fs, appSdk;
+let targetUid = null, profile = null;
+const adminSession = () => CUR?.uid === ADMIN;
+const ADMIN = 'YxRFPhZeXdP1fDErPYmAIJrW76l1';
+const canModify = () => adminSession() || !!profile?.canEdit;
+const config = {
+ apiKey: 'AIzaSyDzUD9yNKoNYaNZnd_7csNra3E2DpdQGkE',
+ authDomain: 'finance-tracker-dev-820d1.firebaseapp.com',
+ projectId: 'finance-tracker-dev-820d1',
+ appId: '1:344012810999:web:522461192768d106bd41f2'
 };
+function scheduleAutoSave() {
+ clearTimeout(autoTimer); autoTimer=null;
+ if(!CUR || !dirty || recoveryHold || autoFailed) return;
+ autoTimer=setTimeout(()=>{ if(busy){scheduleAutoSave();return;} if(document.querySelector('dialog[open],.modal-backdrop.open')){scheduleAutoSave();return;} if(CUR && dirty && !recoveryHold && !autoFailed) $('#cloudSave').click(); },1200);
+}
+function updateCloudStatus() {
+ $('#cloudStatus').textContent = busy ? 'Working…' : recoveryHold && dirty ? 'Recovery pending — review and save' : autoFailed && dirty ? 'Not saved — retry in Settings' : dirty ? 'Saving changes…' : 'All changes saved';
+ $('#cloudStatus').dataset.state=dirty?(autoFailed||recoveryHold?'warning':'pending'):'saved';
+ $('#retrySave').classList.toggle('hidden',!dirty || !(autoFailed||recoveryHold));
+ $('#retrySave').textContent=recoveryHold?'Save recovered records':'Retry save';
+}
+function recordRef() { return fs.doc(db, 'ledgers', targetUid); }
+function setBusy(v) {
+ busy = v; $('main').inert = v; $('.topbar').inert = v; $('#settingsDialog').inert=v; $('.toast')?.querySelector('button')?.toggleAttribute('disabled',v);
+ updateCloudStatus();
+}
+function decodeLedger(snap) {
+ if (!snap.exists()) return {state: {tx: [], cur:'INR', dark:false}, rev:0};
+ const d = snap.data(); const state = targetUid === ADMIN ? JSON.parse(d.payload) : d.state;
+ if (!Array.isArray(state.tx) || !Number.isSafeInteger(d.revision)) throw new Error('Invalid cloud record');
+ return {state, rev:d.revision};
+}
+async function loadCloud() {
+ const {state, rev} = decodeLedger(await fs.getDocFromServer(recordRef()));
+ S = state; normalize(); if (canModify()) migrateCats(); revision = rev; dirty = false; autoFailed=false; recoveryHold=false; clearTimeout(autoTimer);
+ T.ym = nowYM() < S.plan.start ? S.plan.start : nowYM(); T.edit=null; T.bsel=undefined;
+ resetForm(); render(); updateCloudStatus();
+}
+$('#cloudSave').onclick = async () => {
+ if (!CUR || busy || !dirty) return;
+ clearTimeout(autoTimer); if(recoveryHold && !confirm('Save the recovered records and replace the stored ledger?'))return;
+ setBusy(true);
+ try {
+   const payload = JSON.stringify(S), expected = revision, ref = recordRef();
+   if (new TextEncoder().encode(payload).length > 900000) throw new Error('Ledger exceeds pilot size limit. Export JSON; no cloud changes saved.');
+   await fs.runTransaction(db, async tr => {
+     const snap = await tr.get(ref), actual = snap.exists() ? snap.data().revision : 0;
+     if (actual !== expected) throw new Error('Another browser changed the cloud record. Download a JSON backup of your unsaved work before reloading.');
+     tr.set(ref, targetUid === ADMIN ? {payload, revision:expected+1} : {state: JSON.parse(payload), revision:expected+1});
+   });
+   revision=expected+1; dirty=false; autoFailed=false; recoveryHold=false;
+ } catch(e) { autoFailed=true; toast('Not saved: '+e.message); }
+ finally { setBusy(false); }
+};
+$('#cloudLoad').onclick = async () => {
+ if (busy || !CUR || (dirty && !confirm('Discard unsaved working changes and reload cloud data?'))) return;
+ setBusy(true); try { await loadCloud(); } catch(e) { toast('Reload failed: '+e.message); } finally { setBusy(false); }
+};
+addEventListener('beforeunload', e => { if(dirty || busy) { e.preventDefault(); e.returnValue=''; } });
 $('#showPass').onchange = e => { $('#loginPass').type = e.target.checked ? 'text' : 'password'; };
-$('#logoutBtn').onclick = () => { sessionStorage.removeItem(SESSION); location.reload(); };
-$('#backToMine').onclick = () => openData(CUR.name);
+$('#loginForm').onsubmit = async e => {
+ e.preventDefault(); const btn=$('#loginForm button'); btn.disabled=true;
+ try {
+   const entered=$('#loginUser').value.trim();
+   const email=entered.toLowerCase()==='admin' ? 'issolla@gmail.com' : entered;
+   const result=await sdk.signInWithEmailAndPassword(auth,email,$('#loginPass').value);
+   CUR=result.user; targetUid=CUR.uid; KEY=null;
+   if (!adminSession()) { const p=await fs.getDocFromServer(fs.doc(db,'profiles',CUR.uid)); profile=p.data(); if(!p.exists() || !profile.active) throw new Error('Account is not enabled by the administrator.'); }
+   DATA_USER=adminSession()?'admin':profile.name;
+   await loadCloud(); applyAccess();
+   document.body.classList.remove('locked'); $('#loginScreen').classList.add('hidden');
+   $('#loginErr').textContent='';
+ } catch(e) { CUR=null; if(auth.currentUser) await sdk.signOut(auth).catch(()=>{}); $('#loginErr').textContent='Sign-in or data load failed: '+(e.code || e.message); }
+ finally { $('#loginPass').value=''; btn.disabled=false; }
+};
+$('#logoutBtn').onclick = async () => {
+ if (busy || (dirty && !confirm('Log out and discard unsaved working changes?'))) return;
+ try { await sdk.signOut(auth); dirty=false; location.reload(); } catch(e) { toast('Logout failed'); }
+};
+$('#pwdBtn').onclick=()=>{ $('#pwdForm').reset(); $('#pwdErr').textContent=''; $('#pwdNote').textContent='Choose a new password only if you wish.'; $('#pwdModal').classList.add('open'); };
+$('#pwdCancel').onclick=$('#closePwd').onclick=()=>$('#pwdModal').classList.remove('open');
+$('#pwdForm').onsubmit=async e=>{
+ e.preventDefault(); const n=$('#pwdNew').value, o=$('#pwdOld').value, btn=$('#pwdForm button[type=submit]');
+ if(n.length<6 || n!==$('#pwdNew2').value || n===o) { $('#pwdErr').textContent='Use a different password of at least 6 characters and confirm it.'; return; }
+ btn.disabled=true;
+ try { await sdk.reauthenticateWithCredential(CUR,sdk.EmailAuthProvider.credential(CUR.email,o)); await sdk.updatePassword(CUR,n); $('#pwdForm').reset(); $('#pwdModal').classList.remove('open'); toast('Password changed'); }
+ catch(e) { $('#pwdErr').textContent=e.code || 'Password change failed'; } finally { btn.disabled=false; }
+};
 
-// change password
-function openPwd(forced) {
-  $('#pwdForm').reset(); $('#pwdErr').textContent = '';
-  $('#pwdNote').textContent = forced ? 'For safety you must choose a new password before continuing.' : 'Choose a new password.';
-  $('#pwdCancel').classList.toggle('hidden', !!forced); $('#closePwd').classList.toggle('hidden', !!forced);
-  $('#pwdModal').classList.add('open'); $('#pwdOld').focus();
+function applyAccess() {
+ $('#userLabel').textContent=adminSession()?'Administrator':profile.name+' · User';
+ $('#usersBtn').classList.add('hidden');
+ $('#merchantRulesBtn').classList.toggle('hidden',!ownMerchantLedger());
+ $('#restoreBtn').classList.toggle('hidden',!canModify());
+ $('#viewBanner').classList.toggle('hidden',!adminSession() || targetUid===ADMIN);
+ $('#viewName').textContent=DATA_USER;
+ const own=!!CUR && targetUid===CUR.uid;
+ $('#driveSaveBtn').classList.toggle('hidden',!own);
+ $('#driveLoadBtn').classList.toggle('hidden',!own || !canModify());
+ $('#driveStatus').classList.toggle('hidden',!own); dstat('');
 }
-$('#pwdBtn').onclick = () => openPwd(false);
-$('#pwdCancel').onclick = $('#closePwd').onclick = () => $('#pwdModal').classList.remove('open');
-$('#pwdForm').onsubmit = async e => {
-  e.preventDefault();
-  const all = getUsers(), u = all.find(x => x.name === CUR.name), o = $('#pwdOld').value, n = $('#pwdNew').value, err = m => { $('#pwdErr').textContent = m; };
-  if (await hashPw(o, u.salt) !== u.hash) return err('Your current password is wrong.');
-  if (n.length < 6) return err('The new password needs at least 6 characters.');
-  if (n !== $('#pwdNew2').value) return err('The two new passwords do not match.');
-  if (n === o) return err('Choose a password different from the current one.');
-  u.salt = newSalt(); u.hash = await hashPw(n, u.salt); u.mustChange = false; putUsers(all); CUR = u;
-  $('#pwdModal').classList.remove('open'); toast('Password changed');
-};
+// User administration remains in the Mac-only installation, not the hosted application.
+$('#usersBtn').onclick=()=>toast('User administration is available in the local Finance Tracker.');
+$('#closeUsers').onclick=()=>$('#usersModal').classList.remove('open');
 
-// user management (administrator)
-function renderUsers() {
-  $('#usersList').innerHTML = getUsers().map(u => `<div class="user-row"><div><b>${esc(u.name)}</b> ${u.role === 'admin' ? chip('info', 'Administrator') : chip('ok', u.canEdit ? 'User · can edit' : 'User · add & view only')}${u.mustChange ? ' ' + chip('warn', 'Must change password') : ''}</div><div class="tx-actions">${u.name !== DATA_USER ? `<button type="button" class="btn btn-ghost btn-sm" data-uopen="${esc(u.name)}">Open data</button>` : ''}${u.role === 'user' ? `<button type="button" class="btn btn-ghost btn-sm" data-utoggle="${esc(u.name)}">${u.canEdit ? 'Make add &amp; view only' : 'Allow edit &amp; delete'}</button>` : ''}<button type="button" class="btn btn-ghost btn-sm" data-ureset="${esc(u.name)}">Reset password</button>${u.name !== CUR.name ? `<button type="button" class="tx-action-btn del" data-udel="${esc(u.name)}" aria-label="Delete ${esc(u.name)}">✕</button>` : ''}</div></div>`).join('');
-}
-$('#usersBtn').onclick = () => { $('#userErr').textContent = ''; renderUsers(); $('#usersModal').classList.add('open'); };
-$('#closeUsers').onclick = () => $('#usersModal').classList.remove('open');
-$('#usersModal').onclick = e => { if (e.target.id === 'usersModal') $('#usersModal').classList.remove('open'); };
-$('#userForm').onsubmit = async e => {
-  e.preventDefault();
-  const name = $('#newUser').value.trim().toLowerCase(), pw = $('#newPass').value, all = getUsers(), err = m => { $('#userErr').textContent = m; };
-  if (!/^[a-z0-9._-]{3,20}$/.test(name)) return err('Username: 3 to 20 letters, numbers, dot, dash or underscore.');
-  if (all.some(x => x.name === name)) return err('That username already exists.');
-  if (pw.length < 6) return err('The temporary password needs at least 6 characters.');
-  const salt = newSalt(); all.push({ name, role: $('#newRole').value, salt, hash: await hashPw(pw, salt), mustChange: true, canEdit: $('#newRole').value === 'admin' || $('#newCanEdit').checked }); putUsers(all);
-  $('#userForm').reset(); err(''); renderUsers(); toast(`User ${name} created. They must change the password at first sign-in.`);
-};
-$('#usersList').onclick = async e => {
-  const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.utoggle) { const all = getUsers(), u = all.find(x => x.name === b.dataset.utoggle); u.canEdit = !u.canEdit; putUsers(all); renderUsers(); toast(`${u.name}: ${u.canEdit ? 'can now edit and delete own entries' : 'add and view only'}`); }
-  if (b.dataset.uopen) { $('#usersModal').classList.remove('open'); openData(b.dataset.uopen); }
-  if (b.dataset.ureset) {
-    const pw = prompt(`New temporary password for ${b.dataset.ureset} (at least 6 characters)`); if (!pw) return;
-    if (pw.length < 6) { toast('The password needs at least 6 characters'); return; }
-    const all = getUsers(), u = all.find(x => x.name === b.dataset.ureset); u.salt = newSalt(); u.hash = await hashPw(pw, u.salt); u.mustChange = true; putUsers(all); renderUsers(); toast('Password reset');
-  }
-  if (b.dataset.udel) {
-    const n = b.dataset.udel; if (!confirm(`Delete user "${n}" and ALL of their data? This cannot be undone.`)) return;
-    putUsers(getUsers().filter(x => x.name !== n)); localStorage.removeItem(BASE + ':u:' + n);
-    if (DATA_USER === n) openData(CUR.name); renderUsers(); toast(`User ${n} deleted`);
-  }
-};
-
-// start
-(async () => {
-  if (!(window.crypto && crypto.subtle)) { $('#loginErr').textContent = 'Secure sign-in is not available here. Open the app from its https address.'; return; }
-  await ensureAdmin();
-  const s = sessionStorage.getItem(SESSION), u = s && getUsers().find(x => x.name === s);
-  if (u) startApp(u); else $('#loginUser').focus();
+// Preserve original controls, handlers and access checks; reorganize the interface.
+const settings=$('#settingsDialog');
+const toolbar=$('.toolbar-actions');
+const settingsBtn=document.createElement('button'); settingsBtn.id='settingsBtn'; settingsBtn.type='button';settingsBtn.className='btn btn-ghost btn-sm';settingsBtn.textContent='Settings';toolbar.insertBefore(settingsBtn,$('#logoutBtn'));
+const retry=document.createElement('button');retry.id='retrySave';retry.type='button';retry.className='btn btn-primary btn-sm hidden';retry.textContent='Retry save';toolbar.append(retry);
+retry.onclick=()=>$('#cloudSave').click();
+for(const [group,ids] of Object.entries({settingsAccount:['pwdBtn'],settingsPrefs:['currencySelect','themeBtn'],settingsBackup:['backupBtn','restoreBtn','driveSaveBtn','driveLoadBtn','driveStatus','cloudSave','cloudLoad'],settingsImport:['importCsvBtn','exportCsvBtn','merchantRulesBtn']}))for(const id of ids)$('#'+group).append($('#'+id));
+for(const [id,label] of Object.entries({pwdBtn:'Change password',backupBtn:'Download backup',restoreBtn:'Restore backup file',driveSaveBtn:'Back up to Google Drive',driveLoadBtn:'Recover from Google Drive',cloudSave:'Save pending changes',cloudLoad:'Refresh saved records',importCsvBtn:'Import CSV transactions',exportCsvBtn:'Export CSV transactions'}))$('#'+id).textContent=label;
+settingsBtn.onclick=()=>settings.showModal();$('#settingsClose').onclick=()=>settings.close();
+settings.addEventListener('click',e=>{const b=e.target.closest('button');if(b && ['pwdBtn','restoreBtn','driveSaveBtn','driveLoadBtn','cloudSave','cloudLoad','importCsvBtn','merchantRulesBtn'].includes(b.id))settings.close();},true);
+$('#quickEntry').onclick=()=>{$('#formHeading').scrollIntoView({behavior:'smooth'});$('#txAmount').focus({preventScroll:true});};
+// Drive controls are enabled only for the signed-in user’s own ledger.
+(async()=>{
+ const btn=$('#loginForm button'); btn.disabled=true;
+ try {
+   const mainHost = location.origin === 'https://issolla.github.io' && /^\/finance-tracker\/(?:index\.html)?$/.test(location.pathname);
+   if (!mainHost) throw new Error('This build runs only on its official HTTPS GitHub Pages address.');
+   appSdk=await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js');
+   sdk=await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js');
+   fs=await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js');
+   const app=appSdk.initializeApp(config); auth=sdk.getAuth(app); db=fs.getFirestore(app);
+   await sdk.setPersistence(auth,sdk.inMemoryPersistence); await sdk.signOut(auth);
+   btn.disabled=false;
+ } catch(e) { $('#loginErr').textContent='Firebase initialization failed: '+e.message; }
 })();
-
 </script>
 </body>
 </html>
